@@ -1,0 +1,462 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08 — האזור האישי | Fix or Replace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0E0E0E',
+        'on-primary': '#F4F1EA',
+        'secondary': '#2A2A2A',
+        'tertiary': '#FFC400',
+        'on-tertiary': '#0E0E0E',
+        'neutral': '#6B6B6B',
+        'surface': '#F4F1EA',
+        'surface-alt': '#E9E4D8',
+        'surface-inverse': '#0E0E0E',
+        'on-surface': '#0E0E0E',
+        'on-surface-muted': '#6B6B6B',
+        'on-surface-inverse': '#F4F1EA',
+        'hairline': '#CFC8BA',
+        'hairline-inverse': '#3A3A3A',
+        'readout': '#FFC400',
+        'error': '#C2410C',
+        'verdict-fix': '#FFC400',
+        'verdict-technician': '#0E0E0E',
+        'verdict-replace': '#C2410C',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'md': '12px',
+        'lg': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '32px',
+        'xl': '64px',
+        '2xl': '120px',
+        'gutter': '24px',
+        'page-margin': '80px',
+      },
+      fontFamily: {
+        'display': ['"Handjet"', 'sans-serif'],
+        'headline': ['"Handjet"', 'sans-serif'],
+        'readout': ['"Handjet"', 'sans-serif'],
+        'label': ['"Handjet"', 'sans-serif'],
+        'body': ['"Heebo"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['176px', { lineHeight: '0.82', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'display-lg': ['112px', { lineHeight: '0.88', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-lg': ['64px', { lineHeight: '0.95', fontWeight: '600' }],
+        'headline-md': ['40px', { lineHeight: '1', fontWeight: '500' }],
+        'readout-xl': ['200px', { lineHeight: '0.8', fontWeight: '300' }],
+        'readout-md': ['48px', { lineHeight: '1', fontWeight: '400' }],
+        'label-caps': ['15px', { lineHeight: '1', letterSpacing: '0.14em', fontWeight: '600' }],
+        'body-lg': ['20px', { lineHeight: '1.55', fontWeight: '300' }],
+        'body-md': ['17px', { lineHeight: '1.6', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-md': ['15px', { lineHeight: '1.2', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'surface-enter': '420ms',
+        'surface-exit': '240ms',
+        'readout-count': '900ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.7, 0.1, 1)',
+        'surface-exit': 'ease-in',
+        'readout-count': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Handjet:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+
+    /* Vertical rotated edge label */
+    .vertical-edge-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] overflow-x-hidden antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. NAV BAR (identical to screen 04, with user avatar "נועה" instead of "התחברות") -->
+  <header class="bg-surface border-b border-hairline sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-page-margin h-[80px] flex items-center justify-between gap-lg">
+      <!-- Right (RTL start): Brand Wordmark + Links -->
+      <div class="flex items-center gap-xl">
+        <a href="#top" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" dir="ltr">
+          <span class="inline-block w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-tight">Fix or Replace</span>
+        </a>
+        <nav aria-label="ניווט ראשי" class="flex items-center gap-lg">
+          <a href="#how-it-works" class="font-body text-label-md text-on-surface hover:text-on-surface-muted transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">איך זה עובד</span>
+          </a>
+          <a href="#guides" class="font-body text-label-md text-on-surface hover:text-on-surface-muted transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">מדריכים</span>
+          </a>
+          <a href="#technicians" class="font-body text-label-md text-on-surface hover:text-on-surface-muted transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">לטכנאים</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Left (RTL end): User Avatar "נועה" & Primary CTA -->
+      <div class="flex items-center gap-md">
+        <button data-component-id="button-ghost" data-component-type="button" data-component-variant="tertiary" type="button" aria-label="אזור אישי — נועה" class="inline-flex items-center justify-center gap-sm h-[52px] pl-6 pr-3 rounded-full bg-transparent text-on-surface border border-hairline hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="w-8 h-8 rounded-full bg-surface-inverse text-on-surface-inverse inline-flex items-center justify-center font-headline text-label-caps" aria-hidden="true">נ</span>
+          <span data-design-text-token="label-md" class="font-body text-label-md">נועה</span>
+        </button>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm h-[52px] px-7 rounded-full bg-tertiary text-on-tertiary hover:bg-primary hover:text-tertiary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-md" class="font-body text-label-md">התחל אבחון</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. HEADER & 3. STATS ROW -->
+    <section class="relative bg-surface border-b border-hairline py-xl">
+      <!-- Outer left vertical rotated label -->
+      <div class="hidden xl:flex items-center justify-center absolute left-lg top-1/2 -translate-y-1/2 pointer-events-none select-none z-10" aria-hidden="true">
+        <span data-design-text-token="label-caps" class="vertical-edge-label font-label text-label-caps text-on-surface-muted">האזור האישי — N° 08</span>
+      </div>
+
+      <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-xl">
+        <!-- Header Row -->
+        <div class="flex flex-col gap-md">
+          <div class="flex items-center gap-md">
+            <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted uppercase" dir="ltr">N° 08 — האזור האישי</span>
+            <span class="h-[1px] flex-1 bg-hairline" aria-hidden="true"></span>
+          </div>
+
+          <div class="flex items-end justify-between gap-lg">
+            <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface">
+              שלום, נועה.
+            </h1>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm h-[52px] px-[28px] rounded-full bg-tertiary text-on-tertiary hover:bg-primary hover:text-tertiary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+              <span data-design-text-token="label-md" class="font-body text-label-md">אבחון חדש ←</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. STATS ROW: Three Black Readout Panels -->
+        <div class="grid grid-cols-3 gap-gutter">
+          <!-- Stat 1: 4 Diagnoses -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="filled" class="bg-surface-inverse text-on-surface-inverse rounded-lg p-lg border border-hairline-inverse flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between border-b border-hairline-inverse pb-sm">
+              <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-inverse opacity-80 uppercase" dir="ltr">DIAGNOSES</span>
+              <span class="w-2 h-2 rounded-full bg-readout" aria-hidden="true"></span>
+            </div>
+            <div class="flex items-baseline justify-between gap-md pt-xs">
+              <span class="font-readout text-readout tabular-nums" dir="ltr" style="font-size: 72px; line-height: 0.85; font-weight: 400;">4</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-inverse">אבחונים</span>
+            </div>
+          </article>
+
+          <!-- Stat 2: ₪1,250 Saved -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="filled" class="bg-surface-inverse text-on-surface-inverse rounded-lg p-lg border border-hairline-inverse flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between border-b border-hairline-inverse pb-sm">
+              <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-inverse opacity-80 uppercase" dir="ltr">TOTAL SAVED</span>
+              <span class="w-2 h-2 rounded-full bg-readout" aria-hidden="true"></span>
+            </div>
+            <div class="flex items-baseline justify-between gap-md pt-xs">
+              <span class="font-readout text-readout tabular-nums" dir="ltr" style="font-size: 72px; line-height: 0.85; font-weight: 400;">₪1,250</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-inverse">נחסכו</span>
+            </div>
+          </article>
+
+          <!-- Stat 3: 1 Open Request -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="filled" class="bg-surface-inverse text-on-surface-inverse rounded-lg p-lg border border-hairline-inverse flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between border-b border-hairline-inverse pb-sm">
+              <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-inverse opacity-80 uppercase" dir="ltr">OPEN REQUEST</span>
+              <span class="w-2 h-2 rounded-full bg-readout" aria-hidden="true"></span>
+            </div>
+            <div class="flex items-baseline justify-between gap-md pt-xs">
+              <span class="font-readout text-readout tabular-nums" dir="ltr" style="font-size: 72px; line-height: 0.85; font-weight: 400;">1</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-inverse">פנייה פתוחה</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MY DIAGNOSES (BONE SECTION) -->
+    <section class="bg-surface-alt border-b border-hairline py-2xl">
+      <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-xl">
+        <div class="flex items-center gap-md">
+          <span data-design-text-token="label-caps" class="font-label text-label-caps text-secondary uppercase" dir="ltr">N° 01 — האבחונים שלי</span>
+          <span class="h-[1px] flex-1 bg-hairline" aria-hidden="true"></span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter items-stretch">
+
+          <!-- Diagnosis Card 1: Fix DIY (Yellow Badge) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface text-on-surface border border-hairline rounded-md p-lg flex flex-col justify-between gap-lg relative h-full">
+            <span class="absolute top-sm left-sm font-label text-label-caps text-on-surface-muted select-none" aria-hidden="true">+</span>
+
+            <div class="flex items-start justify-between gap-md">
+              <div class="w-12 h-12 rounded-sm border border-hairline flex items-center justify-center text-on-surface shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                  <circle cx="12" cy="13" r="4"></circle>
+                  <path d="M8 6h2"></path>
+                </svg>
+              </div>
+
+              <span class="inline-flex items-center justify-center rounded-full px-md py-xs bg-verdict-fix text-on-tertiary">
+                <span data-design-text-token="label-caps" class="font-label text-label-caps">לתקן לבד</span>
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-xs text-right">
+              <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+                סוג המוצר: <span class="font-medium text-on-surface">מכונת כביסה</span>
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+                שם הדגם: <span class="font-medium text-on-surface inline-block" dir="ltr">Bosch Serie 6 WAN28280IL</span>
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+                תאריך: <span class="font-medium text-on-surface tabular-nums inline-block" dir="ltr">18/12/2026</span>
+              </p>
+            </div>
+
+            <div class="flex items-center gap-sm pt-sm border-t border-hairline">
+              <button type="button" class="inline-flex items-center justify-center h-[44px] px-6 rounded-full bg-transparent text-on-surface border border-hairline hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md" class="font-body text-label-md">פתיחה</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center h-[44px] px-6 rounded-full bg-transparent text-on-surface border border-hairline hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md" class="font-body text-label-md">שיתוף</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Diagnosis Card 2: Technician (Ink Badge) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface text-on-surface border border-hairline rounded-md p-lg flex flex-col justify-between gap-lg relative h-full">
+            <span class="absolute top-sm left-sm font-label text-label-caps text-on-surface-muted select-none" aria-hidden="true">+</span>
+
+            <div class="flex items-start justify-between gap-md">
+              <div class="w-12 h-12 rounded-sm border border-hairline flex items-center justify-center text-on-surface shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <path d="M3 9h18"></path>
+                  <path d="M8 14h8"></path>
+                  <path d="M10 17h4"></path>
+                </svg>
+              </div>
+
+              <span class="inline-flex items-center justify-center rounded-full px-md py-xs bg-surface-inverse text-on-surface-inverse">
+                <span data-design-text-token="label-caps" class="font-label text-label-caps">טכנאי</span>
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-xs text-right">
+              <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+                סוג המוצר: <span class="font-medium text-on-surface">מדיח כלים</span>
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+                שם הדגם: <span class="font-medium text-on-surface inline-block" dir="ltr">Siemens SN236I01KE</span>
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+                תאריך: <span class="font-medium text-on-surface tabular-nums inline-block" dir="ltr">04/11/2026</span>
+              </p>
+            </div>
+
+            <div class="flex items-center gap-sm pt-sm border-t border-hairline">
+              <button type="button" class="inline-flex items-center justify-center h-[44px] px-6 rounded-full bg-transparent text-on-surface border border-hairline hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md" class="font-body text-label-md">פתיחה</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center h-[44px] px-6 rounded-full bg-transparent text-on-surface border border-hairline hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md" class="font-body text-label-md">שיתוף</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Diagnosis Card 3: Replace (Burnt-Orange #C2410C Badge) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface text-on-surface border border-hairline rounded-md p-lg flex flex-col justify-between gap-lg relative h-full">
+            <span class="absolute top-sm left-sm font-label text-label-caps text-on-surface-muted select-none" aria-hidden="true">+</span>
+
+            <div class="flex items-start justify-between gap-md">
+              <div class="w-12 h-12 rounded-sm border border-hairline flex items-center justify-center text-on-surface shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                  <circle cx="12" cy="13" r="4"></circle>
+                  <path d="M12 9v8"></path>
+                </svg>
+              </div>
+
+              <span class="inline-flex items-center justify-center rounded-full px-md py-xs bg-verdict-replace text-on-primary">
+                <span data-design-text-token="label-caps" class="font-label text-label-caps">להחליף</span>
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-xs text-right">
+              <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+                סוג המוצר: <span class="font-medium text-on-surface">מייבש כביסה</span>
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+                שם הדגם: <span class="font-medium text-on-surface inline-block" dir="ltr">Electrolux EW6C4853</span>
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+                תאריך: <span class="font-medium text-on-surface tabular-nums inline-block" dir="ltr">19/09/2026</span>
+              </p>
+            </div>
+
+            <div class="flex items-center gap-sm pt-sm border-t border-hairline">
+              <button type="button" class="inline-flex items-center justify-center h-[44px] px-6 rounded-full bg-transparent text-on-surface border border-hairline hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md" class="font-body text-label-md">פתיחה</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center h-[44px] px-6 rounded-full bg-transparent text-on-surface border border-hairline hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md" class="font-body text-label-md">שיתוף</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Diagnosis Card 4: Fix DIY (Yellow Badge) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface text-on-surface border border-hairline rounded-md p-lg flex flex-col justify-between gap-lg relative h-full">
+            <span class="absolute top-sm left-sm font-label text-label-caps text-on-surface-muted select-none" aria-hidden="true">+</span>
+
+            <div class="flex items-start justify-between gap-md">
+              <div class="w-12 h-12 rounded-sm border border-hairline flex items-center justify-center text-on-surface shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+                  <path d="M5 10h14"></path>
+                  <path d="M9 6v2"></path>
+                  <path d="M9 14v3"></path>
+                </svg>
+              </div>
+
+              <span class="inline-flex items-center justify-center rounded-full px-md py-xs bg-verdict-fix text-on-tertiary">
+                <span data-design-text-token="label-caps" class="font-label text-label-caps">לתקן לבד</span>
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-xs text-right">
+              <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+                סוג המוצר: <span class="font-medium text-on-surface">מקרר</span>
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+                שם הדגם: <span class="font-medium text-on-surface inline-block" dir="ltr">LG GR-B659BSLH</span>
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+                תאריך: <span class="font-medium text-on-surface tabular-nums inline-block" dir="ltr">02/08/2026</span>
+              </p>
+            </div>
+
+            <div class="flex items-center gap-sm pt-sm border-t border-hairline">
+              <button type="button" class="inline-flex items-center justify-center h-[44px] px-6 rounded-full bg-transparent text-on-surface border border-hairline hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md" class="font-body text-label-md">פתיחה</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center h-[44px] px-6 rounded-full bg-transparent text-on-surface border border-hairline hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md" class="font-body text-label-md">שיתוף</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MY TECHNICIAN REQUESTS (IVORY SECTION) -->
+    <section class="bg-surface border-b border-hairline py-2xl">
+      <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-xl">
+        <div class="flex items-center gap-md">
+          <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted uppercase" dir="ltr">N° 02 — פניות לטכנאים</span>
+          <span class="h-[1px] flex-1 bg-hairline" aria-hidden="true"></span>
+        </div>
+
+        <div class="border-t border-hairline">
+          <!-- Column Header Row -->
+          <div class="py-sm border-b border-hairline grid grid-cols-12 gap-md items-center text-on-surface-muted">
+            <span data-design-text-token="label-caps" class="col-span-2 font-label text-label-caps">תאריך</span>
+            <span data-design-text-token="label-caps" class="col-span-3 font-label text-label-caps">מכשיר</span>
+            <span data-design-text-token="label-caps" class="col-span-2 font-label text-label-caps">עיר</span>
+            <span data-design-text-token="label-caps" class="col-span-3 font-label text-label-caps">טכנאי</span>
+            <span data-design-text-token="label-caps" class="col-span-2 font-label text-label-caps text-left">סטטוס</span>
+          </div>
+
+          <!-- Row 1: חדש -->
+          <div class="py-md border-b border-hairline grid grid-cols-12 gap-md items-center">
+            <span data-design-text-token="body-md" class="col-span-2 font-body text-body-md text-on-surface tabular-nums text-right" dir="ltr">20/12/2026</span>
+            <span data-design-text-token="body-md" class="col-span-3 font-body text-body-md text-on-surface">מכונת כביסה Bosch</span>
+            <span data-design-text-token="body-md" class="col-span-2 font-body text-body-md text-on-surface-muted">תל אביב-יפו</span>
+            <span data-design-text-token="body-md" class="col-span-3 font-body text-body-md text-on-surface-muted">ממתין לשיבוץ</span>
+            <div class="col-span-2 flex justify-end">
+              <span class="inline-flex items-center justify-center rounded-full px-md py-xs bg-tertiary text-on-tertiary">
+                <span data-design-text-token="label-caps" class="font-label text-label-caps">חדש</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Row 2: נשלח -->
+          <div class="py-md border-b border-hairline grid grid-cols-12 gap-md items-center">
+            <span data-design-text-token="body-md" class="col-span-2 font-body text-body-md text-on-surface tabular-nums text-right" dir="ltr">05/11/2026</span>
+            <span data-design-text-token="body-md" class="col-span-3 font-body text-body-md text-on-surface">מדיח כלים Siemens</span>
+            <span data-design-text-token="body-md" class="col-span-2 font-body text-body-md text-on-surface-muted">תל אביב-יפו</span>
+            <span data-design-text-token="body-md" class="col-span-3 font-body text-body-md text-on-surface">דוד לוי</span>
+            <div class="col-span-2 flex justify-end">
+              <span class="inline-flex items-center justify-center rounded-full px-md py-xs bg-surface-alt text-on-surface border border-hairline">
+                <span data-design-text-token="label-caps" class="font-label text-label-caps">נשלח</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Row 3: טופל -->
+          <div class="py-md border-b border-hairline grid grid-cols-12 gap-md items-center">
+            <span data-design-text-token="body-md" class="col-span-2 font-body text-body-md text-on-surface tabular-nums text-right" dir="ltr">14/07/2026</span>
+            <span data-design-text-token="body-md" class="col-span-3 font-body text-body-md text-on-surface">תנור אפייה Electrolux</span>
+            <span data-design-text-token="body-md" class="col-span-2 font-body text-body-md text-on-surface-muted">רמת גן</span>
+            <span data-design-text-token="body-md" class="col-span-3 font-body text-body-md text-on-surface">יוסי אברהם</span>
+            <div class="col-span-2 flex justify-end">
+              <span class="inline-flex items-center justify-center rounded-full px-md py-xs bg-surface-inverse text-on-surface-inverse">
+                <span data-design-text-token="label-caps" class="font-label text-label-caps">טופל</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. FOOTER (identical to screen 04) -->
+  <footer class="bg-surface border-t border-hairline">
+    <div class="max-w-[1440px] mx-auto px-page-margin py-lg flex items-center justify-between gap-lg">
+      <div class="flex items-center gap-lg">
+        <a href="#top" class="font-headline text-headline-md text-on-surface" dir="ltr">Fix or Replace</a>
+        <nav aria-label="ניווט תחתון" class="flex items-center gap-lg">
+          <a href="#how-it-works" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">איך זה עובד</a>
+          <a href="#guides" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">מדריכים</a>
+          <a href="#technicians" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">לטכנאים</a>
+        </nav>
+      </div>
+
+      <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted uppercase" dir="ltr">
+        © 2026 FIX OR REPLACE · SIGNAL EDITORIAL
+      </span>
+    </div>
+  </footer>
+
+
+
+</body></html>

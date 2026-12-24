@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11 — ניהול ולידים | Fix or Replace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0E0E0E',
+        'on-primary': '#F4F1EA',
+        'secondary': '#2A2A2A',
+        'tertiary': '#FFC400',
+        'on-tertiary': '#0E0E0E',
+        'neutral': '#6B6B6B',
+        'surface': '#F4F1EA',
+        'surface-alt': '#E9E4D8',
+        'surface-inverse': '#0E0E0E',
+        'on-surface': '#0E0E0E',
+        'on-surface-muted': '#6B6B6B',
+        'on-surface-inverse': '#F4F1EA',
+        'hairline': '#CFC8BA',
+        'hairline-inverse': '#3A3A3A',
+        'readout': '#FFC400',
+        'error': '#C2410C',
+        'verdict-fix': '#FFC400',
+        'verdict-technician': '#0E0E0E',
+        'verdict-replace': '#C2410C',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'md': '12px',
+        'lg': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '32px',
+        'xl': '64px',
+        '2xl': '120px',
+        'gutter': '24px',
+        'page-margin': '80px',
+      },
+      fontFamily: {
+        'display': ['"Handjet"', 'sans-serif'],
+        'headline': ['"Handjet"', 'sans-serif'],
+        'readout': ['"Handjet"', 'sans-serif'],
+        'label': ['"Handjet"', 'sans-serif'],
+        'body': ['"Heebo"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['176px', { lineHeight: '0.82', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'display-lg': ['112px', { lineHeight: '0.88', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-lg': ['64px', { lineHeight: '0.95', fontWeight: '600' }],
+        'headline-md': ['40px', { lineHeight: '1', fontWeight: '500' }],
+        'readout-xl': ['200px', { lineHeight: '0.8', fontWeight: '300' }],
+        'readout-md': ['48px', { lineHeight: '1', fontWeight: '400' }],
+        'label-caps': ['15px', { lineHeight: '1', letterSpacing: '0.14em', fontWeight: '600' }],
+        'body-lg': ['20px', { lineHeight: '1.55', fontWeight: '300' }],
+        'body-md': ['17px', { lineHeight: '1.6', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-md': ['15px', { lineHeight: '1.2', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'surface-enter': '420ms',
+        'surface-exit': '240ms',
+        'readout-count': '900ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.7, 0.1, 1)',
+        'surface-exit': 'ease-in',
+        'readout-count': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Handjet:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] overflow-x-hidden antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] w-full flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- RIGHT SIDEBAR ON INK #0E0E0E -->
+    <aside class="w-[260px] shrink-0 bg-surface-inverse text-on-surface-inverse border-l border-hairline-inverse min-h-[1024px] p-lg flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl">
+        <!-- Wordmark -->
+        <div class="flex flex-col gap-xs border-b border-hairline-inverse pb-lg">
+          <a href="#top" class="inline-flex items-center gap-sm self-start" dir="ltr">
+            <span class="inline-block w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-inverse tracking-tight">Fix or Replace</span>
+          </a>
+          <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-inverse opacity-70 uppercase" dir="ltr">ADMIN CONSOLE</span>
+        </div>
+
+        <!-- Navigation -->
+        <nav aria-label="תפריט ניהול" class="flex flex-col gap-xs">
+          <a href="#appliances" class="flex items-center justify-between px-md py-sm rounded-sm font-body text-label-md text-on-surface-inverse opacity-75 hover:opacity-100 transition-opacity duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">מכשירים</span>
+          </a>
+          <a href="#symptoms" class="flex items-center justify-between px-md py-sm rounded-sm font-body text-label-md text-on-surface-inverse opacity-75 hover:opacity-100 transition-opacity duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">סימפטומים</span>
+          </a>
+          <a href="#causes" class="flex items-center justify-between px-md py-sm rounded-sm font-body text-label-md text-on-surface-inverse opacity-75 hover:opacity-100 transition-opacity duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">גורמי תקלה</span>
+          </a>
+          <a href="#guides" class="flex items-center justify-between px-md py-sm rounded-sm font-body text-label-md text-on-surface-inverse opacity-75 hover:opacity-100 transition-opacity duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">מדריכים</span>
+          </a>
+          <a href="#parts" class="flex items-center justify-between px-md py-sm rounded-sm font-body text-label-md text-on-surface-inverse opacity-75 hover:opacity-100 transition-opacity duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">חלקים ומחירים</span>
+          </a>
+          <a href="#technicians" class="flex items-center justify-between px-md py-sm rounded-sm font-body text-label-md text-on-surface-inverse opacity-75 hover:opacity-100 transition-opacity duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">טכנאים</span>
+          </a>
+          <a href="#leads" aria-current="page" class="flex items-center justify-between px-md py-sm rounded-sm border border-hairline-inverse font-body text-label-md text-on-surface-inverse">
+            <span data-design-text-token="label-md">לידים</span>
+            <span class="w-2 h-2 rounded-full bg-readout shrink-0" aria-hidden="true"></span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="border-t border-hairline-inverse pt-md flex items-center justify-between">
+        <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-inverse opacity-70 uppercase" dir="ltr">N° 11 · SYS OK</span>
+        <span class="w-2 h-2 rounded-full bg-readout" aria-hidden="true"></span>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA ON IVORY -->
+    <main id="top" class="flex-1 bg-surface p-xl flex flex-col gap-lg min-w-0">
+
+      <!-- Index Label & Title -->
+      <header class="flex flex-col gap-md">
+        <div class="flex items-center gap-md">
+          <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted uppercase" dir="ltr">N° 11 — לידים</span>
+          <span class="h-[1px] flex-1 bg-hairline" aria-hidden="true"></span>
+        </div>
+
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+          פניות שנכנסו
+        </h1>
+      </header>
+
+      <!-- Three Small Black Readout Stats -->
+      <section class="grid grid-cols-3 gap-gutter" aria-label="מדדי לידים">
+        <article class="bg-surface-inverse text-on-surface-inverse rounded-md px-lg py-md border border-hairline-inverse flex items-baseline justify-between gap-md">
+          <span data-design-text-token="readout-md" class="font-readout text-readout-md text-readout tabular-nums" dir="ltr">12</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-inverse">חדשות</span>
+        </article>
+
+        <article class="bg-surface-inverse text-on-surface-inverse rounded-md px-lg py-md border border-hairline-inverse flex items-baseline justify-between gap-md">
+          <span data-design-text-token="readout-md" class="font-readout text-readout-md text-readout tabular-nums" dir="ltr">34</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-inverse">נשלחו</span>
+        </article>
+
+        <article class="bg-surface-inverse text-on-surface-inverse rounded-md px-lg py-md border border-hairline-inverse flex items-baseline justify-between gap-md">
+          <span data-design-text-token="readout-md" class="font-readout text-readout-md text-readout tabular-nums" dir="ltr">₪3,960</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-inverse">הכנסות החודש</span>
+        </article>
+      </section>
+
+      <!-- Filter Bar -->
+      <section class="flex items-center justify-between gap-md border-y border-hairline py-md" aria-label="סינון פניות">
+        <div class="flex items-center gap-sm flex-1">
+          <input id="lead-search" type="search" placeholder="חיפוש לפי מכשיר או טכנאי..." aria-label="חיפוש פניות" class="w-[280px] h-[44px] px-md rounded-sm bg-surface text-on-surface border border-hairline font-body text-body-sm placeholder:text-on-surface-muted focus:outline-none focus:border-2 focus:border-primary focus:ring-0">
+
+          <select id="lead-city" aria-label="סינון לפי עיר" class="w-[180px] h-[44px] px-md rounded-sm bg-surface text-on-surface border border-hairline font-body text-body-sm focus:outline-none focus:border-2 focus:border-primary focus:ring-0">
+            <option value="all" selected>כל הערים</option>
+            <option value="תל אביב-יפו">תל אביב-יפו</option>
+            <option value="ירושלים">ירושלים</option>
+            <option value="חיפה">חיפה</option>
+            <option value="רמת גן">רמת גן</option>
+            <option value="ראשון לציון">ראשון לציון</option>
+          </select>
+        </div>
+
+        <!-- Status Pills -->
+        <div class="flex items-center gap-xs" role="group" aria-label="סינון לפי סטטוס">
+          <button type="button" data-status-filter="all" class="h-[40px] px-5 rounded-full bg-surface-inverse text-on-surface-inverse border border-primary font-body text-body-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="body-sm">הכל</span>
+          </button>
+          <button type="button" data-status-filter="חדש" class="h-[40px] px-5 rounded-full bg-transparent text-on-surface border border-hairline hover:border-primary font-body text-body-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="body-sm">חדש</span>
+          </button>
+          <button type="button" data-status-filter="נשלח" class="h-[40px] px-5 rounded-full bg-transparent text-on-surface border border-hairline hover:border-primary font-body text-body-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="body-sm">נשלח</span>
+          </button>
+          <button type="button" data-status-filter="טופל" class="h-[40px] px-5 rounded-full bg-transparent text-on-surface border border-hairline hover:border-primary font-body text-body-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="body-sm">טופל</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Data Table with Hairline Rows -->
+      <section class="w-full overflow-x-auto" aria-label="טבלת פניות">
+        <table class="w-full border-collapse text-right">
+          <thead>
+            <tr class="border-b border-hairline text-on-surface-muted">
+              <th class="py-sm pl-md font-label text-label-caps font-semibold">תאריך</th>
+              <th class="py-sm px-md font-label text-label-caps font-semibold">מכשיר</th>
+              <th class="py-sm px-md font-label text-label-caps font-semibold">עיר</th>
+              <th class="py-sm px-md font-label text-label-caps font-semibold">טכנאי</th>
+              <th class="py-sm px-md font-label text-label-caps font-semibold">סטטוס</th>
+              <th class="py-sm pr-md font-label text-label-caps font-semibold text-left">פעולות</th>
+            </tr>
+          </thead>
+          <tbody id="leads-tbody">
+            <tr class="border-b border-hairline" data-status="חדש" data-city="תל אביב-יפו">
+              <td class="py-md pl-md font-body text-body-sm text-on-surface tabular-nums text-right" dir="ltr">21/12/2026</td>
+              <td class="py-md px-md font-body text-body-md text-on-surface">מכונת כביסה Bosch WAN28280IL</td>
+              <td class="py-md px-md font-body text-body-sm text-on-surface-muted">תל אביב-יפו</td>
+              <td class="py-md px-md font-body text-body-sm text-on-surface-muted">ממתין לשיבוץ</td>
+              <td class="py-md px-md">
+                <span class="inline-flex items-center justify-center rounded-full px-md py-xs bg-tertiary text-on-tertiary">
+                  <span data-design-text-token="label-caps" class="font-label text-label-caps">חדש</span>
+                </span>
+              </td>
+              <td class="py-md pr-md text-left">
+                <div class="inline-flex items-center gap-xs">
+                  <button type="button" class="h-[36px] px-4 rounded-full border border-hairline hover:border-primary font-body text-body-sm text-on-surface">שיבוץ</button>
+                  <button type="button" class="h-[36px] px-4 rounded-full border border-hairline hover:border-primary font-body text-body-sm text-on-surface">פרטים</button>
+                </div>
+              </td>
+            </tr>
+
+            <tr class="border-b border-hairline" data-status="חדש" data-city="חיפה">
+              <td class="py-md pl-md font-body text-body-sm text-on-surface tabular-nums text-right" dir="ltr">21/12/2026</td>
+              <td class="py-md px-md font-body text-body-md text-on-surface">מקרר LG GR-B659BSLH</td>
+              <td class="py-md px-md font-body text-body-sm text-on-surface-muted">חיפה</td>
+              <td class="py-md px-md font-body text-body-sm text-on-surface-muted">ממתין לשיבוץ</td>
+              <td class="py-md px-md">
+                <span class="inline-flex items-center justify-center rounded-full px-md py-xs bg-tertiary text-on-tertiary">
+                  <span data-design-text-token="label-caps" class="font-label text-label-caps">חדש</span>
+                </span>
+              </td>
+              <td class="py-md pr-md text-left">
+                <div class="inline-flex items-center gap-xs">
+                  <button type="button" class="h-[36px] px-4 rounded-full border border-hairline hover:border-primary font-body text-body-sm text-on-surface">שיבוץ</button>
+                  <button type="button" class="h-[36px] px-4 rounded-full border border-hairline hover:border-primary font-body text-body-sm text-on-surface">פרטים</button>
+                </div>
+              </td>
+            </tr>
+
+            <tr class="border-b border-hairline" data-status="נשלח" data-city="תל אביב-יפו">
+              <td class="py-md pl-md font-body text-body-sm text-on-surface tabular-nums text-right" dir="ltr">20/12/2026</td>
+              <td class="py-md px-md font-body text-body-md text-on-surface">מדיח כלים Siemens SN236I01KE</td>
+              <td class="py-md px-md font-body text-body-sm text-on-surface-muted">תל אביב-יפו</td>
+              <td class="py-md px-md font-body text-body-sm text-on-surface">דוד לוי</td>
+              <td class="py-md px-md">
+                <span class="inline-flex items-center justify-center rounded-full px-md py-xs bg-surface-alt text-on-surface border border-hairline">
+                  <span data-design-text-token="label-caps" class="font-label text-label-caps">נשלח</span>
+                </span>
+              </td>
+              <td class="py-md pr-md text-left">
+                <div class="inline-flex items-center gap-xs">
+                  <button type="button" class="h-[36px] px-4 rounded-full border border-hairline hover:border-primary font-body text-body-sm text-on-surface">מעקב</button>
+                  <button type="button" class="h-[36px] px-4 rounded-full border border-hairline hover:border-primary font-body text-body-sm text-on-surface">פרטים</button>
+                </div>
+              </td>
+            </tr>
+
+            <tr class="border-b border-hairline" data-status="נשלח" data-city="ירושלים">
+              <td class="py-md pl-md font-body text-body-sm text-on-surface tabular-nums text-right" dir="ltr">19/12/2026</td>
+              <td class="py-md px-md font-body text-body-md text-on-surface">מייבש כביסה Electrolux EW6C4853</td>
+              <td class="py-md px-md font-body text-body-sm text-on-surface-muted">ירושלים</td>
+              <td class="py-md px-md font-body text-body-sm text-on-surface">אבי מזרחי</td>
+              <td class="py-md px-md">
+                <span class="inline-flex items-center justify-center rounded-full px-md py-xs bg-surface-alt text-on-surface border border-hairline">
+                  <span data-design-text-token="label-caps" class="font-label text-label-caps">נשלח</span>
+                </span>
+              </td>
+              <td class="py-md pr-md text-left">
+                <div class="inline-flex items-center gap-xs">
+                  <button type="button" class="h-[36px] px-4 rounded-full border border-hairline hover:border-primary font-body text-body-sm text-on-surface">מעקב</button>
+                  <button type="button" class="h-[36px] px-4 rounded-full border border-hairline hover:border-primary font-body text-body-sm text-on-surface">פרטים</button>
+                </div>
+              </td>
+            </tr>
+
+            <tr class="border-b border-hairline" data-status="טופל" data-city="רמת גן">
+              <td class="py-md pl-md font-body text-body-sm text-on-surface tabular-nums text-right" dir="ltr">18/12/2026</td>
+              <td class="py-md px-md font-body text-body-md text-on-surface">תנור אפייה Constructa CF2M50050</td>
+              <td class="py-md px-md font-body text-body-sm text-on-surface-muted">רמת גן</td>
+              <td class="py-md px-md font-body text-body-sm text-on-surface">יוסי אברהם</td>
+              <td class="py-md px-md">
+                <span class="inline-flex items-center justify-center rounded-full px-md py-xs bg-surface-inverse text-on-surface-inverse">
+                  <span data-design-text-token="label-caps" class="font-label text-label-caps">טופל</span>
+                </span>
+              </td>
+              <td class="py-md pr-md text-left">
+                <div class="inline-flex items-center gap-xs">
+                  <button type="button" class="h-[36px] px-4 rounded-full border border-hairline hover:border-primary font-body text-body-sm text-on-surface">חשבונית</button>
+                  <button type="button" class="h-[36px] px-4 rounded-full border border-hairline hover:border-primary font-body text-body-sm text-on-surface">פרטים</button>
+                </div>
+              </td>
+            </tr>
+
+            <tr class="border-b border-hairline" data-status="טופל" data-city="ראשון לציון">
+              <td class="py-md pl-md font-body text-body-sm text-on-surface tabular-nums text-right" dir="ltr">17/12/2026</td>
+              <td class="py-md px-md font-body text-body-md text-on-surface">מכונת כביסה AEG L6FBG841</td>
+              <td class="py-md px-md font-body text-body-sm text-on-surface-muted">ראשון לציון</td>
+              <td class="py-md px-md font-body text-body-sm text-on-surface">רונן שפירא</td>
+              <td class="py-md px-md">
+                <span class="inline-flex items-center justify-center rounded-full px-md py-xs bg-surface-inverse text-on-surface-inverse">
+                  <span data-design-text-token="label-caps" class="font-label text-label-caps">טופל</span>
+                </span>
+              </td>
+              <td class="py-md pr-md text-left">
+                <div class="inline-flex items-center gap-xs">
+                  <button type="button" class="h-[36px] px-4 rounded-full border border-hairline hover:border-primary font-body text-body-sm text-on-surface">חשבונית</button>
+                  <button type="button" class="h-[36px] px-4 rounded-full border border-hairline hover:border-primary font-body text-body-sm text-on-surface">פרטים</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Bottom Action: Yellow Pill "+ הוספה" -->
+      <div class="pt-sm">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm h-[52px] px-[28px] rounded-full bg-tertiary text-on-tertiary hover:bg-primary hover:text-tertiary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-md" class="font-body text-label-md">+ הוספה</span>
+        </button>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('lead-search');
+      const citySelect = document.getElementById('lead-city');
+      const statusBtns = document.querySelectorAll('[data-status-filter]');
+      const rows = document.querySelectorAll('#leads-tbody tr');
+
+      let activeStatus = 'all';
+
+      function applyFilters() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        const city = citySelect ? citySelect.value : 'all';
+
+        rows.forEach(function (row) {
+          const rowStatus = row.getAttribute('data-status') || '';
+          const rowCity = row.getAttribute('data-city') || '';
+          const rowText = row.textContent.toLowerCase();
+
+          const matchesStatus = activeStatus === 'all' || rowStatus === activeStatus;
+          const matchesCity = city === 'all' || rowCity === city;
+          const matchesQuery = !query || rowText.includes(query);
+
+          row.hidden = !(matchesStatus && matchesCity && matchesQuery);
+        });
+      }
+
+      statusBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeStatus = btn.getAttribute('data-status-filter') || 'all';
+          statusBtns.forEach(function (b) {
+            b.classList.remove('bg-surface-inverse', 'text-on-surface-inverse', 'border-primary');
+            b.classList.add('bg-transparent', 'text-on-surface', 'border-hairline');
+          });
+          btn.classList.remove('bg-transparent', 'text-on-surface', 'border-hairline');
+          btn.classList.add('bg-surface-inverse', 'text-on-surface-inverse', 'border-primary');
+          applyFilters();
+        });
+      });
+
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+      if (citySelect) citySelect.addEventListener('change', applyFilters);
+    })();
+  </script>
+
+
+</body></html>

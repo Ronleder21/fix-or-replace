@@ -1,0 +1,494 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01 — בית | Fix or Replace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0E0E0E',
+        'on-primary': '#F4F1EA',
+        'secondary': '#2A2A2A',
+        'tertiary': '#FFC400',
+        'on-tertiary': '#0E0E0E',
+        'neutral': '#6B6B6B',
+        'surface': '#F4F1EA',
+        'surface-alt': '#E9E4D8',
+        'surface-inverse': '#0E0E0E',
+        'on-surface': '#0E0E0E',
+        'on-surface-muted': '#6B6B6B',
+        'on-surface-inverse': '#F4F1EA',
+        'hairline': '#CFC8BA',
+        'hairline-inverse': '#3A3A3A',
+        'readout': '#FFC400',
+        'error': '#C2410C',
+        'verdict-fix': '#FFC400',
+        'verdict-technician': '#0E0E0E',
+        'verdict-replace': '#C2410C',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'md': '12px',
+        'lg': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '32px',
+        'xl': '64px',
+        '2xl': '120px',
+        'gutter': '24px',
+        'page-margin': '80px',
+      },
+      fontFamily: {
+        'display': ['"Handjet"', 'sans-serif'],
+        'headline': ['"Handjet"', 'sans-serif'],
+        'readout': ['"Handjet"', 'sans-serif'],
+        'label': ['"Handjet"', 'sans-serif'],
+        'body': ['"Heebo"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['176px', { lineHeight: '0.82', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'display-lg': ['112px', { lineHeight: '0.88', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-lg': ['64px', { lineHeight: '0.95', fontWeight: '600' }],
+        'headline-md': ['40px', { lineHeight: '1', fontWeight: '500' }],
+        'readout-xl': ['200px', { lineHeight: '0.8', fontWeight: '300' }],
+        'readout-md': ['48px', { lineHeight: '1', fontWeight: '400' }],
+        'label-caps': ['15px', { lineHeight: '1', letterSpacing: '0.14em', fontWeight: '600' }],
+        'body-lg': ['20px', { lineHeight: '1.55', fontWeight: '300' }],
+        'body-md': ['17px', { lineHeight: '1.6', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-md': ['15px', { lineHeight: '1.2', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'surface-enter': '420ms',
+        'surface-exit': '240ms',
+        'readout-count': '900ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.7, 0.1, 1)',
+        'surface-exit': 'ease-in',
+        'readout-count': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Handjet:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+
+    .vertical-edge-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    .numeral-outline {
+      color: transparent;
+      -webkit-text-stroke: 1.25px #0E0E0E;
+    }
+
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker-scroll 28s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] overflow-x-hidden antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. NAV BAR (IDENTICAL TO SCREEN 04) -->
+  <header class="bg-surface border-b border-hairline sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-page-margin h-[80px] flex items-center justify-between gap-lg">
+      <!-- Right (RTL start): Brand Wordmark + Links -->
+      <div class="flex items-center gap-xl">
+        <a href="#top" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" dir="ltr">
+          <span class="inline-block w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-tight">Fix or Replace</span>
+        </a>
+        <nav aria-label="ניווט ראשי" class="flex items-center gap-lg">
+          <a href="#how-it-works" class="font-body text-label-md text-on-surface hover:text-on-surface-muted transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">איך זה עובד</span>
+          </a>
+          <a href="#appliances" class="font-body text-label-md text-on-surface hover:text-on-surface-muted transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">מדריכים</span>
+          </a>
+          <a href="#technicians" class="font-body text-label-md text-on-surface hover:text-on-surface-muted transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">לטכנאים</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Left (RTL end): Auth & Primary CTA -->
+      <div class="flex items-center gap-md">
+        <button data-component-id="button-ghost" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-sm h-[52px] px-7 rounded-full bg-transparent text-on-surface border border-hairline hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-md" class="font-body text-label-md">התחברות</span>
+        </button>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm h-[52px] px-7 rounded-full bg-tertiary text-on-tertiary hover:bg-primary hover:text-tertiary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-md" class="font-body text-label-md">התחל אבחון</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. HERO: ASYMMETRIC 12-COLUMN SPLIT -->
+    <section class="relative bg-surface border-b border-hairline">
+      <!-- Outer left vertical rotated label -->
+      <div class="hidden xl:flex items-center justify-center absolute left-lg top-1/2 -translate-y-1/2 pointer-events-none select-none z-10" aria-hidden="true">
+        <span data-design-text-token="label-caps" class="vertical-edge-label font-label text-label-caps text-on-surface-muted">אבחון — N° 00</span>
+      </div>
+
+      <div class="max-w-[1440px] mx-auto px-page-margin">
+        <div class="grid grid-cols-12 border-x border-hairline">
+
+          <!-- Right 7 Columns: Headline & CTAs -->
+          <div class="col-span-7 py-xl pl-lg pr-lg border-l border-hairline flex flex-col justify-between gap-xl relative">
+            <span class="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 font-label text-label-caps text-on-surface-muted select-none" aria-hidden="true">+</span>
+
+            <div class="flex items-center gap-md">
+              <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted uppercase" dir="ltr">N° 00 — Fix or Replace</span>
+              <span class="h-[1px] flex-1 bg-hairline" aria-hidden="true"></span>
+            </div>
+
+            <!-- Giant Two-Line Handjet Headline -->
+            <div class="flex flex-col gap-lg">
+              <h1 class="font-headline text-display-xl text-on-surface">
+                <span data-design-text-token="display-xl" class="block">תקן.</span>
+                <span data-design-text-token="display-xl" class="block mt-md">או <span class="inline-block border-b-[6px] border-tertiary pb-sm">תחליף</span>.</span>
+              </h1>
+
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface max-w-prose text-pretty pt-sm">
+                תשובה אובייקטיבית תוך 30 שניות: לתקן לבד, להזמין טכנאי או לקנות חדש.
+              </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-md pt-sm">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm h-[52px] px-7 rounded-full bg-tertiary text-on-tertiary hover:bg-primary hover:text-tertiary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md" class="font-body text-label-md">התחל אבחון חינם ←</span>
+              </button>
+
+              <a href="#how-it-works" data-component-id="button-ghost" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-sm h-[52px] px-7 rounded-full bg-transparent text-on-surface border border-hairline hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md" class="font-body text-label-md">איך זה עובד</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Left 5 Columns: Technician Cut-Out over Yellow Circle + Floating Readout Tag -->
+          <div class="col-span-5 py-xl px-lg flex flex-col items-center justify-center relative">
+            <div class="relative w-full max-w-[420px] flex flex-col items-center">
+              <img src="../src/assets/images/landing-page-hero.png" alt="טכנאי מחייך בשחור-לבן עם חגורת כלים וכפפות עבודה צהובות על רקע עיגול צהוב" class="w-full h-[480px] object-cover object-top">
+
+              <!-- Floating Black Readout Panel Tag at the Bottom -->
+              <div class="-mt-8 z-10 bg-surface-inverse text-on-surface-inverse rounded-md px-lg py-md border border-hairline-inverse flex items-center justify-between gap-lg w-[88%]">
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-inverse">ציון כדאיות ממוצע</span>
+                  <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-inverse opacity-75 uppercase" dir="ltr">AVERAGE SCORE</span>
+                </div>
+                <span data-design-text-token="readout-md" class="font-readout text-readout-md text-readout tabular-nums" dir="ltr">82%</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BLACK TICKER STRIP (IDENTICAL TO SCREEN 04) -->
+    <div class="bg-surface-inverse text-readout h-[48px] flex items-center overflow-hidden border-b border-hairline-inverse" aria-label="אפשרויות אבחון">
+      <div class="ticker-track">
+        <div class="flex items-center gap-lg px-md whitespace-nowrap">
+          <span data-design-text-token="label-caps" class="font-label text-label-caps text-readout">// לתקן לבד // להזמין טכנאי // להחליף לחדש //</span>
+          <span data-design-text-token="label-caps" class="font-label text-label-caps text-readout">// לתקן לבד // להזמין טכנאי // להחליף לחדש //</span>
+          <span data-design-text-token="label-caps" class="font-label text-label-caps text-readout">// לתקן לבד // להזמין טכנאי // להחליף לחדש //</span>
+          <span data-design-text-token="label-caps" class="font-label text-label-caps text-readout">// לתקן לבד // להזמין טכנאי // להחליף לחדש //</span>
+        </div>
+        <div class="flex items-center gap-lg px-md whitespace-nowrap" aria-hidden="true">
+          <span data-design-text-token="label-caps" class="font-label text-label-caps text-readout">// לתקן לבד // להזמין טכנאי // להחליף לחדש //</span>
+          <span data-design-text-token="label-caps" class="font-label text-label-caps text-readout">// לתקן לבד // להזמין טכנאי // להחליף לחדש //</span>
+          <span data-design-text-token="label-caps" class="font-label text-label-caps text-readout">// לתקן לבד // להזמין טכנאי // להחליף לחדש //</span>
+          <span data-design-text-token="label-caps" class="font-label text-label-caps text-readout">// לתקן לבד // להזמין טכנאי // להחליף לחדש //</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. HOW IT WORKS (IVORY SECTION — CONNECTED RTL PROCESS DIAGRAM) -->
+    <section id="how-it-works" class="bg-surface border-b border-hairline py-2xl">
+      <div class="max-w-[1440px] mx-auto px-page-margin">
+        <div class="flex flex-col gap-xs border-b border-hairline pb-md mb-xl text-right">
+          <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted uppercase">N° 01 — איך זה עובד</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">שלושה שלבים קצרים עד לתשובה</h2>
+        </div>
+
+        <!-- Connected Process Diagram (1280px coordinate space, RTL: 01 Right -> 02 Middle -> 03 Left) -->
+        <div class="relative w-full h-[340px] select-none">
+          <svg class="w-full h-[340px] overflow-visible" viewBox="0 0 1280 340" fill="none" aria-hidden="true">
+            <!-- Diagonal-cut Signal Yellow Band behind the three titles (~45% height) -->
+            <polygon points="56,129 1240,129 1224,181 40,181" fill="#FFC400"></polygon>
+
+            <!-- STEP 01 (Rightmost, x=840..1180, y=20..320) -> Arrow pointing LEFT to 02 -->
+            <path d="M 840 100 L 840 24 Q 840 20 844 20 L 1176 20 Q 1180 20 1180 24 L 1180 316 Q 1180 320 1176 320 L 844 320 Q 840 320 840 316 L 840 155 L 802 155" stroke="#0E0E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <!-- Arrowhead 01 -> 02 (pointing left, inside 810..840 gap) -->
+            <path d="M 812 146 L 800 155 L 812 164" stroke="#0E0E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <!-- Terminal dot on 01 -->
+            <circle cx="840" cy="100" r="4.5" fill="#0E0E0E"></circle>
+
+            <!-- STEP 02 (Middle, x=470..810, y=20..320) -> Arrow pointing LEFT to 03 -->
+            <path d="M 470 100 L 470 24 Q 470 20 474 20 L 806 20 Q 810 20 810 24 L 810 120" stroke="#0E0E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M 810 190 L 810 316 Q 810 320 806 320 L 474 320 Q 470 320 470 316 L 470 155 L 432 155" stroke="#0E0E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <!-- Arrowhead 02 -> 03 (pointing left, inside 440..470 gap) -->
+            <path d="M 442 146 L 430 155 L 442 164" stroke="#0E0E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <!-- Terminal dot on 02 -->
+            <circle cx="470" cy="100" r="4.5" fill="#0E0E0E"></circle>
+
+            <!-- STEP 03 (Leftmost, x=100..440, y=20..320) -->
+            <path d="M 100 212 L 100 316 Q 100 320 104 320 L 436 320 Q 440 320 440 316 L 440 190" stroke="#0E0E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M 440 120 L 440 24 Q 440 20 436 20 L 104 20 Q 100 20 100 24 L 100 120" stroke="#0E0E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <!-- Terminal dots on 03 -->
+            <circle cx="100" cy="212" r="4.5" fill="#0E0E0E"></circle>
+            <circle cx="100" cy="120" r="4.5" fill="#0E0E0E"></circle>
+          </svg>
+
+          <!-- Step 01 Content (Rightmost: left=840/1280 = 65.625%, width=340/1280 = 26.5625%) -->
+          <div class="absolute top-[20px] h-[300px] flex flex-col items-center text-center px-lg" style="left: 65.625%; width: 26.5625%;">
+            <div class="h-[109px] flex items-center justify-center">
+              <!-- Washing machine 1.5px line icon -->
+              <svg class="w-[40px] h-[40px] text-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                <circle cx="12" cy="13" r="4.5"></circle>
+                <path d="M7 6h2M15 6h2"></path>
+              </svg>
+            </div>
+            <div class="h-[52px] flex items-center justify-center">
+              <h3 class="font-headline text-on-surface whitespace-nowrap" style="font-size: 32px; line-height: 1;">01  בוחרים מכשיר</h3>
+            </div>
+            <div class="flex-1 flex items-center justify-center px-sm">
+              <p class="font-body text-secondary text-pretty" style="font-size: 16px; line-height: 1.45;">סוג המכשיר, היצרן ושנת הדגם — בלי מונחים טכניים.</p>
+            </div>
+          </div>
+
+          <!-- Step 02 Content (Middle: left=470/1280 = 36.71875%, width=340/1280 = 26.5625%) -->
+          <div class="absolute top-[20px] h-[300px] flex flex-col items-center text-center px-lg" style="left: 36.71875%; width: 26.5625%;">
+            <div class="h-[109px] flex items-center justify-center">
+              <!-- Magnifying glass over wave/sound 1.5px line icon -->
+              <svg class="w-[40px] h-[40px] text-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M21 21l-4.35-4.35"></path>
+                <path d="M7.5 11h1.5l1-2 2 4 1-2h1.5"></path>
+              </svg>
+            </div>
+            <div class="h-[52px] flex items-center justify-center">
+              <h3 class="font-headline text-on-surface whitespace-nowrap" style="font-size: 32px; line-height: 1;">02  מתארים את התקלה</h3>
+            </div>
+            <div class="flex-1 flex items-center justify-center px-sm">
+              <p class="font-body text-secondary text-pretty" style="font-size: 16px; line-height: 1.45;">בוחרים סימפטומים מרשימה פשוטה, ואם יש — קוד שגיאה.</p>
+            </div>
+          </div>
+
+          <!-- Step 03 Content (Leftmost: left=100/1280 = 7.8125%, width=340/1280 = 26.5625%) -->
+          <div class="absolute top-[20px] h-[300px] flex flex-col items-center text-center px-lg" style="left: 7.8125%; width: 26.5625%;">
+            <div class="h-[109px] flex items-center justify-center">
+              <!-- Balance scale 1.5px line icon -->
+              <svg class="w-[40px] h-[40px] text-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v18M5 7h14M8 21h8"></path>
+                <path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"></path>
+                <path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"></path>
+              </svg>
+            </div>
+            <div class="h-[52px] flex items-center justify-center">
+              <h3 class="font-headline text-on-surface whitespace-nowrap" style="font-size: 32px; line-height: 1;">03  מקבלים החלטה</h3>
+            </div>
+            <div class="flex-1 flex items-center justify-center px-sm">
+              <p class="font-body text-secondary text-pretty" style="font-size: 16px; line-height: 1.45;">לתקן לבד, להזמין טכנאי או להחליף — עם ציון כדאיות ועלויות.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. APPLIANCE TYPES (BONE SECTION, 6-CARD GRID) -->
+    <section id="appliances" class="bg-surface-alt border-b border-hairline py-2xl">
+      <div class="max-w-[1440px] mx-auto px-page-margin">
+        <div class="flex items-center justify-between border-b border-hairline pb-md mb-xl">
+          <span data-design-text-token="label-caps" class="font-label text-label-caps text-secondary uppercase">N° 02 — בחרו מכשיר לאבחון</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">אבחון מותאם לדגם ולגיל המכשיר</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter items-stretch">
+          <!-- Card 01: Washing Machine -->
+          <a href="#top" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface text-on-surface border border-hairline hover:border-primary rounded-md p-lg flex flex-col justify-between gap-lg transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center justify-between">
+              <svg class="w-8 h-8 text-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                <circle cx="12" cy="13" r="4.5"></circle>
+                <path d="M7 6h2M15 6h2"></path>
+              </svg>
+              <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted tabular-nums" dir="ltr">01</span>
+            </div>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">מכונת כביסה</h3>
+          </a>
+
+          <!-- Card 02: Refrigerator -->
+          <a href="#top" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface text-on-surface border border-hairline hover:border-primary rounded-md p-lg flex flex-col justify-between gap-lg transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center justify-between">
+              <svg class="w-8 h-8 text-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+                <path d="M5 10h14M9 6v2M9 13v4"></path>
+              </svg>
+              <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted tabular-nums" dir="ltr">02</span>
+            </div>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">מקרר</h3>
+          </a>
+
+          <!-- Card 03: Dishwasher -->
+          <a href="#top" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface text-on-surface border border-hairline hover:border-primary rounded-md p-lg flex flex-col justify-between gap-lg transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center justify-between">
+              <svg class="w-8 h-8 text-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <path d="M3 8h18M7 5.5h2M11 5.5h2"></path>
+                <path d="M8 13v4M12 12v5M16 13v4"></path>
+              </svg>
+              <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted tabular-nums" dir="ltr">03</span>
+            </div>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">מדיח כלים</h3>
+          </a>
+
+          <!-- Card 04: Air Conditioner -->
+          <a href="#top" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface text-on-surface border border-hairline hover:border-primary rounded-md p-lg flex flex-col justify-between gap-lg transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center justify-between">
+              <svg class="w-8 h-8 text-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="8" rx="2"></rect>
+                <path d="M6 10h12M7 16c0 1.5-1 2.5-1 3.5M12 16c0 1.5-1 2.5-1 3.5M17 16c0 1.5-1 2.5-1 3.5"></path>
+              </svg>
+              <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted tabular-nums" dir="ltr">04</span>
+            </div>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">מזגן</h3>
+          </a>
+
+          <!-- Card 05: Oven -->
+          <a href="#top" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface text-on-surface border border-hairline hover:border-primary rounded-md p-lg flex flex-col justify-between gap-lg transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center justify-between">
+              <svg class="w-8 h-8 text-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <rect x="7" y="10" width="10" height="7" rx="1"></rect>
+                <path d="M7 6.5h2M12 6.5h.01M17 6.5h-2"></path>
+              </svg>
+              <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted tabular-nums" dir="ltr">05</span>
+            </div>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">תנור</h3>
+          </a>
+
+          <!-- Card 06: Dryer -->
+          <a href="#top" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface text-on-surface border border-hairline hover:border-primary rounded-md p-lg flex flex-col justify-between gap-lg transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center justify-between">
+              <svg class="w-8 h-8 text-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                <circle cx="12" cy="13" r="4.5"></circle>
+                <path d="M10.5 11.5c1 1 2 1 3 0M10.5 14.5c1-1 2-1 3 0"></path>
+              </svg>
+              <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted tabular-nums" dir="ltr">06</span>
+            </div>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">מייבש</h3>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. NUMBERS ROW (IVORY SECTION) -->
+    <section class="bg-surface border-b border-hairline py-2xl">
+      <div class="max-w-[1440px] mx-auto px-page-margin">
+        <div class="grid grid-cols-3 border border-hairline">
+          <div class="p-lg border-l border-hairline flex flex-col gap-sm">
+            <span data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface tabular-nums">30 שניות</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">זמן אבחון</span>
+          </div>
+
+          <div class="p-lg border-l border-hairline flex flex-col gap-sm">
+            <span data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface tabular-nums" dir="ltr">₪450</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">חיסכון ממוצע</span>
+          </div>
+
+          <div class="p-lg flex flex-col gap-sm">
+            <span data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface tabular-nums" dir="ltr">12</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">סוגי מכשירים</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PHOTO BAND (50/50 EDITORIAL GALLERY PRINT, IDENTICAL TREATMENT TO SCREEN 04) -->
+    <section id="technicians" class="bg-surface border-b border-hairline py-xl">
+      <div class="max-w-[1440px] mx-auto px-page-margin">
+        <div class="border border-hairline bg-surface-inverse grid grid-cols-12 overflow-hidden">
+          <!-- Right 5 columns: Solid Ink Editorial Copy Block -->
+          <div class="col-span-5 bg-surface-inverse p-xl flex flex-col justify-between gap-lg border-l border-hairline-inverse">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-inverse opacity-75 uppercase" dir="ltr">N° 03 — DIAGNOSE FIRST</span>
+              <span class="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+            </div>
+
+            <div class="flex flex-col gap-md">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface-inverse text-balance">
+                לפני שמזמינים טכנאי — בודקים כאן.
+              </h2>
+            </div>
+
+            <div>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm h-[52px] px-7 rounded-full bg-tertiary text-on-tertiary hover:bg-primary hover:text-tertiary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary">
+                <span data-design-text-token="label-md" class="font-body text-label-md">התחל אבחון ←</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Left 7 columns: Unobstructed Gallery Print Documentary Photo -->
+          <div class="col-span-7 relative bg-surface-inverse">
+            <img src="../src/assets/images/landing-page-1.jpg" alt="טכנאי עובד עם מברג על מכשיר חשמל פתוח במטבח, בשחור-לבן עם חגורת כלים וכפפות עבודה צהובות" class="w-full h-[520px] object-cover object-center">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. FOOTER (IDENTICAL TO SCREEN 04) -->
+  <footer class="bg-surface border-t border-hairline">
+    <div class="max-w-[1440px] mx-auto px-page-margin py-lg flex items-center justify-between gap-lg">
+      <div class="flex items-center gap-lg">
+        <a href="#top" class="font-headline text-headline-md text-on-surface" dir="ltr">Fix or Replace</a>
+        <nav aria-label="ניווט תחתון" class="flex items-center gap-lg">
+          <a href="#how-it-works" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">איך זה עובד</a>
+          <a href="#appliances" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">מדריכים</a>
+          <a href="#technicians" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">לטכנאים</a>
+        </nav>
+      </div>
+
+      <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted uppercase" dir="ltr">
+        © 2026 FIX OR REPLACE · SIGNAL EDITORIAL
+      </span>
+    </div>
+  </footer>
+
+
+
+</body></html>

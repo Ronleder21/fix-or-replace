@@ -1,0 +1,385 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10 — פרופיל והגדרות | Fix or Replace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0E0E0E',
+        'on-primary': '#F4F1EA',
+        'secondary': '#2A2A2A',
+        'tertiary': '#FFC400',
+        'on-tertiary': '#0E0E0E',
+        'neutral': '#6B6B6B',
+        'surface': '#F4F1EA',
+        'surface-alt': '#E9E4D8',
+        'surface-inverse': '#0E0E0E',
+        'on-surface': '#0E0E0E',
+        'on-surface-muted': '#6B6B6B',
+        'on-surface-inverse': '#F4F1EA',
+        'hairline': '#CFC8BA',
+        'hairline-inverse': '#3A3A3A',
+        'readout': '#FFC400',
+        'error': '#C2410C',
+        'verdict-fix': '#FFC400',
+        'verdict-technician': '#0E0E0E',
+        'verdict-replace': '#C2410C',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'md': '12px',
+        'lg': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '32px',
+        'xl': '64px',
+        '2xl': '120px',
+        'gutter': '24px',
+        'page-margin': '80px',
+      },
+      fontFamily: {
+        'display': ['"Handjet"', 'sans-serif'],
+        'headline': ['"Handjet"', 'sans-serif'],
+        'readout': ['"Handjet"', 'sans-serif'],
+        'label': ['"Handjet"', 'sans-serif'],
+        'body': ['"Heebo"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['176px', { lineHeight: '0.82', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'display-lg': ['112px', { lineHeight: '0.88', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-lg': ['64px', { lineHeight: '0.95', fontWeight: '600' }],
+        'headline-md': ['40px', { lineHeight: '1', fontWeight: '500' }],
+        'readout-xl': ['200px', { lineHeight: '0.8', fontWeight: '300' }],
+        'readout-md': ['48px', { lineHeight: '1', fontWeight: '400' }],
+        'label-caps': ['15px', { lineHeight: '1', letterSpacing: '0.14em', fontWeight: '600' }],
+        'body-lg': ['20px', { lineHeight: '1.55', fontWeight: '300' }],
+        'body-md': ['17px', { lineHeight: '1.6', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-md': ['15px', { lineHeight: '1.2', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'surface-enter': '420ms',
+        'surface-exit': '240ms',
+        'readout-count': '900ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.7, 0.1, 1)',
+        'surface-exit': 'ease-in',
+        'readout-count': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Handjet:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+
+    /* Vertical rotated edge label */
+    .vertical-edge-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] overflow-x-hidden antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. NAV BAR (identical to screen 04, with user avatar "נועה") -->
+  <header class="bg-surface border-b border-hairline sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-page-margin h-[80px] flex items-center justify-between gap-lg">
+      <!-- Right (RTL start): Brand Wordmark + Links -->
+      <div class="flex items-center gap-xl">
+        <a href="#top" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" dir="ltr">
+          <span class="inline-block w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-tight">Fix or Replace</span>
+        </a>
+        <nav aria-label="ניווט ראשי" class="flex items-center gap-lg">
+          <a href="#how-it-works" class="font-body text-label-md text-on-surface hover:text-on-surface-muted transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">איך זה עובד</span>
+          </a>
+          <a href="#guides" class="font-body text-label-md text-on-surface hover:text-on-surface-muted transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">מדריכים</span>
+          </a>
+          <a href="#technicians" class="font-body text-label-md text-on-surface hover:text-on-surface-muted transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">לטכנאים</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Left (RTL end): User Avatar "נועה" & Primary CTA -->
+      <div class="flex items-center gap-md">
+        <button data-component-id="button-ghost" data-component-type="button" data-component-variant="tertiary" type="button" aria-label="אזור אישי — נועה" class="inline-flex items-center justify-center gap-sm h-[52px] pl-6 pr-3 rounded-full bg-transparent text-on-surface border border-hairline hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="w-8 h-8 rounded-full bg-surface-inverse text-on-surface-inverse inline-flex items-center justify-center font-headline text-label-caps" aria-hidden="true">נ</span>
+          <span data-design-text-token="label-md" class="font-body text-label-md">נועה</span>
+        </button>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm h-[52px] px-7 rounded-full bg-tertiary text-on-tertiary hover:bg-primary hover:text-tertiary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-md" class="font-body text-label-md">התחל אבחון</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative">
+    <!-- Outer left vertical rotated label -->
+    <div class="hidden xl:flex items-center justify-center fixed left-lg top-1/2 -translate-y-1/2 pointer-events-none select-none z-10" aria-hidden="true">
+      <span data-design-text-token="label-caps" class="vertical-edge-label font-label text-label-caps text-on-surface-muted">פרופיל — N° 10</span>
+    </div>
+
+    <!-- 2. PAGE HEADER -->
+    <section class="bg-surface border-b border-hairline py-xl">
+      <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-md">
+        <div class="flex items-center gap-md">
+          <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted uppercase" dir="ltr">N° 10 — פרופיל</span>
+          <span class="h-[1px] flex-1 bg-hairline" aria-hidden="true"></span>
+        </div>
+
+        <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface">
+          ההגדרות שלי
+        </h1>
+      </div>
+    </section>
+
+    <!-- 3. SECTION 1: פרטים אישיים -->
+    <section class="bg-surface border-b border-hairline py-xl">
+      <div class="max-w-[1440px] mx-auto px-page-margin grid grid-cols-12 gap-gutter items-start">
+        <div class="col-span-4">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">פרטים אישיים</h2>
+        </div>
+
+        <form id="profile-form" class="col-span-8 max-w-[600px] flex flex-col gap-md" novalidate>
+          <div class="flex flex-col gap-sm">
+            <label for="profile-name" data-design-text-token="label-md" class="font-body text-label-md text-on-surface">שם מלא</label>
+            <input id="profile-name" name="fullName" type="text" value="נועה לוי" class="w-full h-[56px] px-md rounded-sm bg-surface text-on-surface border border-hairline font-body text-body-md focus:outline-none focus:border-2 focus:border-primary focus:ring-0 transition-colors duration-state-change ease-state-change">
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter">
+            <div class="flex flex-col gap-sm">
+              <label for="profile-phone" data-design-text-token="label-md" class="font-body text-label-md text-on-surface">טלפון</label>
+              <input id="profile-phone" name="phone" type="tel" dir="ltr" value="054-712-3456" class="w-full h-[56px] px-md rounded-sm bg-surface text-on-surface text-right border border-hairline font-body text-body-md tabular-nums focus:outline-none focus:border-2 focus:border-primary focus:ring-0 transition-colors duration-state-change ease-state-change">
+            </div>
+
+            <div class="flex flex-col gap-sm">
+              <label for="profile-city" data-design-text-token="label-md" class="font-body text-label-md text-on-surface">עיר</label>
+              <select id="profile-city" name="city" class="w-full h-[56px] px-md rounded-sm bg-surface text-on-surface border border-hairline font-body text-body-md focus:outline-none focus:border-2 focus:border-primary focus:ring-0 transition-colors duration-state-change ease-state-change">
+                <option value="tel-aviv" selected>תל אביב-יפו</option>
+                <option value="jerusalem">ירושלים</option>
+                <option value="haifa">חיפה</option>
+                <option value="rishon">ראשון לציון</option>
+                <option value="ramat-gan">רמת גן</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-md pt-sm">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="submit" class="inline-flex items-center justify-center gap-sm h-[52px] px-[28px] rounded-full bg-primary text-on-primary hover:bg-secondary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-md" class="font-body text-label-md">שמירה</span>
+            </button>
+
+            <span id="profile-saved" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted hidden" role="status">
+              הפרטים נשמרו
+            </span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. SECTION 2: המכשירים שלי -->
+    <section class="bg-surface border-b border-hairline py-xl">
+      <div class="max-w-[1440px] mx-auto px-page-margin grid grid-cols-12 gap-gutter items-start">
+        <div class="col-span-4">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">המכשירים שלי</h2>
+        </div>
+
+        <div class="col-span-8 flex flex-col gap-lg">
+          <div class="border-t border-hairline">
+            <!-- Appliance 1 -->
+            <div class="py-md border-b border-hairline flex items-center justify-between gap-lg">
+              <div class="flex flex-col gap-xs text-right">
+                <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+                  סוג המוצר: <span class="font-medium text-on-surface">מכונת כביסה</span>
+                </p>
+                <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+                  שם הדגם: <span class="font-medium text-on-surface inline-block" dir="ltr">Bosch Serie 6 WAN28280IL</span>
+                </p>
+                <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+                  שנת דגם: <span class="font-medium text-on-surface tabular-nums inline-block" dir="ltr">2019</span>
+                </p>
+              </div>
+              <button type="button" class="inline-flex items-center justify-center h-[40px] px-5 rounded-full bg-transparent text-on-surface border border-hairline hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">עריכה</span>
+              </button>
+            </div>
+
+            <!-- Appliance 2 -->
+            <div class="py-md border-b border-hairline flex items-center justify-between gap-lg">
+              <div class="flex flex-col gap-xs text-right">
+                <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+                  סוג המוצר: <span class="font-medium text-on-surface">מדיח כלים</span>
+                </p>
+                <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+                  שם הדגם: <span class="font-medium text-on-surface inline-block" dir="ltr">Siemens SN236I01KE</span>
+                </p>
+                <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+                  שנת דגם: <span class="font-medium text-on-surface tabular-nums inline-block" dir="ltr">2021</span>
+                </p>
+              </div>
+              <button type="button" class="inline-flex items-center justify-center h-[40px] px-5 rounded-full bg-transparent text-on-surface border border-hairline hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">עריכה</span>
+              </button>
+            </div>
+
+            <!-- Appliance 3 -->
+            <div class="py-md border-b border-hairline flex items-center justify-between gap-lg">
+              <div class="flex flex-col gap-xs text-right">
+                <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+                  סוג המוצר: <span class="font-medium text-on-surface">מקרר</span>
+                </p>
+                <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+                  שם הדגם: <span class="font-medium text-on-surface inline-block" dir="ltr">LG GR-B659BSLH</span>
+                </p>
+                <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+                  שנת דגם: <span class="font-medium text-on-surface tabular-nums inline-block" dir="ltr">2020</span>
+                </p>
+              </div>
+              <button type="button" class="inline-flex items-center justify-center h-[40px] px-5 rounded-full bg-transparent text-on-surface border border-hairline hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">עריכה</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <button data-component-id="button-ghost" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-sm h-[44px] px-6 rounded-full bg-transparent text-on-surface border border-hairline hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-md" class="font-body text-label-md">+ הוספת מכשיר</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECTION 3: התראות -->
+    <section class="bg-surface border-b border-hairline py-xl">
+      <div class="max-w-[1440px] mx-auto px-page-margin grid grid-cols-12 gap-gutter items-start">
+        <div class="col-span-4">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">התראות</h2>
+        </div>
+
+        <div class="col-span-8 max-w-[600px] border-t border-hairline">
+          <!-- Toggle 1: Email -->
+          <div class="py-md border-b border-hairline flex items-center justify-between gap-lg">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">התראות באימייל</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">סיכומי אבחון ועדכוני פניות לטכנאים</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="התראות באימייל" data-toggle-switch class="w-12 h-7 rounded-full bg-surface-inverse p-1 flex items-center justify-start transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+              <span class="w-5 h-5 rounded-full bg-tertiary transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+
+          <!-- Toggle 2: WhatsApp -->
+          <div class="py-md border-b border-hairline flex items-center justify-between gap-lg">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">עדכונים בוואטסאפ</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">תיאום הגעת טכנאי והתראות בזמן אמת</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="עדכונים בוואטסאפ" data-toggle-switch class="w-12 h-7 rounded-full bg-surface-inverse p-1 flex items-center justify-start transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+              <span class="w-5 h-5 rounded-full bg-tertiary transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+
+          <!-- Toggle 3: Maintenance Reminders -->
+          <div class="py-md border-b border-hairline flex items-center justify-between gap-lg">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">תזכורות תחזוקה</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">ניקוי פילטר משאבה ובדיקות תקופתיות</span>
+            </div>
+            <button type="button" role="switch" aria-checked="false" aria-label="תזכורות תחזוקה" data-toggle-switch class="w-12 h-7 rounded-full bg-surface-alt border border-hairline p-1 flex items-center justify-end transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+              <span class="w-5 h-5 rounded-full bg-primary transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECTION 4: מחיקת חשבון -->
+    <section class="bg-surface border-b border-hairline py-xl">
+      <div class="max-w-[1440px] mx-auto px-page-margin grid grid-cols-12 gap-gutter items-center">
+        <div class="col-span-4">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-error">מחיקת חשבון</h2>
+        </div>
+
+        <div class="col-span-8 max-w-[600px] flex flex-col items-start gap-md">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-error text-pretty">
+            מחיקת החשבון תסיר לצמיתות את היסטוריית האבחונים, רשימת המכשירים והפניות הפתוחות. פעולה זו אינה ניתנת לביטול.
+          </p>
+          <button type="button" class="inline-flex items-center justify-center h-[48px] px-7 rounded-full bg-transparent text-error border border-error hover:bg-error hover:text-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+            <span data-design-text-token="label-md" class="font-body text-label-md">מחיקת חשבון</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER (identical to screen 04) -->
+  <footer class="bg-surface border-t border-hairline">
+    <div class="max-w-[1440px] mx-auto px-page-margin py-lg flex items-center justify-between gap-lg">
+      <div class="flex items-center gap-lg">
+        <a href="#top" class="font-headline text-headline-md text-on-surface" dir="ltr">Fix or Replace</a>
+        <nav aria-label="ניווט תחתון" class="flex items-center gap-lg">
+          <a href="#how-it-works" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">איך זה עובד</a>
+          <a href="#guides" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">מדריכים</a>
+          <a href="#technicians" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">לטכנאים</a>
+        </nav>
+      </div>
+
+      <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted uppercase" dir="ltr">
+        © 2026 FIX OR REPLACE · SIGNAL EDITORIAL
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById('profile-form');
+      const saved = document.getElementById('profile-saved');
+      if (form && saved) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          saved.classList.remove('hidden');
+        });
+      }
+
+      document.querySelectorAll('[data-toggle-switch]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const isOn = btn.getAttribute('aria-checked') === 'true';
+          const next = !isOn;
+          btn.setAttribute('aria-checked', String(next));
+          const dot = btn.querySelector('span');
+          if (next) {
+            btn.className = 'w-12 h-7 rounded-full bg-surface-inverse p-1 flex items-center justify-start transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0';
+            if (dot) dot.className = 'w-5 h-5 rounded-full bg-tertiary transition-transform duration-state-change ease-state-change';
+          } else {
+            btn.className = 'w-12 h-7 rounded-full bg-surface-alt border border-hairline p-1 flex items-center justify-end transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0';
+            if (dot) dot.className = 'w-5 h-5 rounded-full bg-primary transition-transform duration-state-change ease-state-change';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>09 — סיכום אבחון לשיתוף | Fix or Replace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0E0E0E',
+        'on-primary': '#F4F1EA',
+        'secondary': '#2A2A2A',
+        'tertiary': '#FFC400',
+        'on-tertiary': '#0E0E0E',
+        'neutral': '#6B6B6B',
+        'surface': '#F4F1EA',
+        'surface-alt': '#E9E4D8',
+        'surface-inverse': '#0E0E0E',
+        'on-surface': '#0E0E0E',
+        'on-surface-muted': '#6B6B6B',
+        'on-surface-inverse': '#F4F1EA',
+        'hairline': '#CFC8BA',
+        'hairline-inverse': '#3A3A3A',
+        'readout': '#FFC400',
+        'error': '#C2410C',
+        'verdict-fix': '#FFC400',
+        'verdict-technician': '#0E0E0E',
+        'verdict-replace': '#C2410C',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'md': '12px',
+        'lg': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '32px',
+        'xl': '64px',
+        '2xl': '120px',
+        'gutter': '24px',
+        'page-margin': '80px',
+      },
+      fontFamily: {
+        'display': ['"Handjet"', 'sans-serif'],
+        'headline': ['"Handjet"', 'sans-serif'],
+        'readout': ['"Handjet"', 'sans-serif'],
+        'label': ['"Handjet"', 'sans-serif'],
+        'body': ['"Heebo"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['176px', { lineHeight: '0.82', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'display-lg': ['112px', { lineHeight: '0.88', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-lg': ['64px', { lineHeight: '0.95', fontWeight: '600' }],
+        'headline-md': ['40px', { lineHeight: '1', fontWeight: '500' }],
+        'readout-xl': ['200px', { lineHeight: '0.8', fontWeight: '300' }],
+        'readout-md': ['48px', { lineHeight: '1', fontWeight: '400' }],
+        'label-caps': ['15px', { lineHeight: '1', letterSpacing: '0.14em', fontWeight: '600' }],
+        'body-lg': ['20px', { lineHeight: '1.55', fontWeight: '300' }],
+        'body-md': ['17px', { lineHeight: '1.6', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-md': ['15px', { lineHeight: '1.2', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'surface-enter': '420ms',
+        'surface-exit': '240ms',
+        'readout-count': '900ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.7, 0.1, 1)',
+        'surface-exit': 'ease-in',
+        'readout-count': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Handjet:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+
+    /* Outline numerals for likely causes */
+    .numeral-outline {
+      color: transparent;
+      -webkit-text-stroke: 1.25px #0E0E0E;
+    }
+  </style>
+</head>
+<body class="bg-surface-alt text-on-surface font-body min-h-[1024px] overflow-x-hidden antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. THIN TOP ACTION BAR (non-print utility bar) -->
+  <header class="bg-surface border-b border-hairline sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-page-margin h-[68px] flex items-center justify-between gap-lg">
+      <div class="flex items-center gap-sm" dir="ltr">
+        <span class="inline-block w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+        <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted uppercase">SHAREABLE REPORT · N° 09</span>
+      </div>
+
+      <div class="flex items-center gap-sm">
+        <span id="copy-feedback" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted ml-sm hidden" role="status">
+          הקישור הועתק
+        </span>
+
+        <button id="copy-link-btn" data-component-id="button-ghost" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-sm h-[44px] px-6 rounded-full bg-transparent text-on-surface border border-hairline hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          <span data-design-text-token="label-md" class="font-body text-label-md">העתקת קישור</span>
+        </button>
+
+        <button data-component-id="button-ghost" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-sm h-[44px] px-6 rounded-full bg-transparent text-on-surface border border-hairline hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span data-design-text-token="label-md" class="font-body text-label-md">שליחה בוואטסאפ</span>
+        </button>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm h-[44px] px-6 rounded-full bg-tertiary text-on-tertiary hover:bg-primary hover:text-tertiary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span data-design-text-token="label-md" class="font-body text-label-md">הורדת PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. CENTERED A4-PROPORTION REPORT SHEET ON IVORY -->
+  <main class="py-xl px-page-margin">
+    <article class="max-w-[840px] mx-auto bg-surface border border-hairline p-xl flex flex-col gap-xl relative">
+      <!-- 4 Corner Crop Marks -->
+      <span class="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 font-label text-label-caps text-on-surface-muted select-none" aria-hidden="true">+</span>
+      <span class="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 font-label text-label-caps text-on-surface-muted select-none" aria-hidden="true">+</span>
+      <span class="absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 font-label text-label-caps text-on-surface-muted select-none" aria-hidden="true">+</span>
+      <span class="absolute bottom-0 left-0 -translate-x-1/2 translate-y-1/2 font-label text-label-caps text-on-surface-muted select-none" aria-hidden="true">+</span>
+
+      <!-- Sheet Top: Wordmark, "סיכום אבחון" in Handjet, Date -->
+      <header class="flex items-end justify-between border-b border-hairline pb-lg gap-lg">
+        <div class="flex flex-col gap-sm">
+          <div class="flex items-center gap-sm self-start" dir="ltr">
+            <span class="inline-block w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-tight">Fix or Replace</span>
+          </div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+            סיכום אבחון
+          </h1>
+        </div>
+
+        <div class="flex flex-col items-end gap-xs">
+          <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted uppercase" dir="ltr">REPORT DATE</span>
+          <span data-design-text-token="readout-md" class="font-readout text-readout-md text-on-surface tabular-nums" dir="ltr">21.12.2026</span>
+        </div>
+      </header>
+
+      <!-- Appliance Details (Compact Right-aligned Lines) -->
+      <section class="flex flex-col gap-xs text-right border-b border-hairline pb-lg">
+        <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+          סוג המוצר: <span class="font-medium text-on-surface">מכונת כביסה</span>
+        </p>
+        <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+          שם הדגם: <span class="font-medium text-on-surface inline-block" dir="ltr">Bosch Serie 6 WAN28280IL</span>
+        </p>
+        <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+          שנת דגם: <span class="font-medium text-on-surface tabular-nums inline-block" dir="ltr">2019</span>
+        </p>
+        <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-on-surface-muted">
+          ערך כספי נוכחי: <span class="font-medium text-on-surface tabular-nums inline-block border-b-2 border-tertiary" dir="ltr">₪1,150</span>
+        </p>
+      </section>
+
+      <!-- Verdict + Black Score Box (same style as screen 04) -->
+      <section class="grid grid-cols-12 gap-lg items-center border-b border-hairline pb-xl">
+        <!-- Right 7 cols: Verdict -->
+        <div class="col-span-7 flex flex-col gap-md">
+          <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted uppercase" dir="ltr">VERDICT · המלצה</span>
+          <p class="font-headline text-display-lg text-on-surface">
+            <span data-design-text-token="display-lg" class="inline-block border-b-[6px] border-tertiary pb-xs">לתקן לבד.</span>
+          </p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty max-w-prose">
+            התקלה ככל הנראה במשאבת הניקוז. תיקון עצמי יעלה פחות מ-5% ממחיר מכשיר חדש.
+          </p>
+        </div>
+
+        <!-- Left 5 cols: Black Score Box (identical gauge arc style to screen 04) -->
+        <div class="col-span-5">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="filled" class="w-full bg-surface-inverse text-on-surface-inverse rounded-lg p-lg border border-hairline-inverse flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between border-b border-hairline-inverse pb-sm">
+              <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-inverse uppercase">ציון כדאיות</span>
+              <span class="inline-flex items-center gap-xs">
+                <span class="w-2 h-2 rounded-full bg-readout" aria-hidden="true"></span>
+                <span data-design-text-token="label-caps" class="font-label text-label-caps text-readout uppercase" dir="ltr">OK</span>
+              </span>
+            </div>
+
+            <div class="relative flex items-center justify-center py-sm">
+              <div class="relative w-[220px] h-[132px] flex items-center justify-center">
+                <svg class="w-[220px] h-[132px] overflow-visible" viewBox="0 0 220 132" fill="none" aria-hidden="true">
+                  <path d="M 16 118 A 94 94 0 0 1 204 118" stroke="#3A3A3A" stroke-width="2" stroke-linecap="round"></path>
+                  <path d="M 16 118 A 94 94 0 0 1 191 69" stroke="#FFC400" stroke-width="3" stroke-linecap="round"></path>
+                </svg>
+
+                <div class="absolute inset-x-0 bottom-2 flex items-baseline justify-center pointer-events-none" dir="ltr">
+                  <span class="font-readout text-readout tabular-nums" style="font-size: 76px; line-height: 0.82; font-weight: 300;">82%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 border-t border-hairline-inverse pt-sm gap-sm" dir="ltr">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-inverse opacity-75 uppercase">CODE</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-inverse tabular-nums">ERR E21</span>
+              </div>
+              <div class="flex flex-col border-l border-hairline-inverse pl-sm">
+                <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-inverse opacity-75 uppercase">MODULE</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-inverse">DRAIN PUMP</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Cost Comparison (3 Columns with Slim Bars) -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted uppercase">N° 01 — השוואת עלויות</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">הערכת מחיר ממוצעת</span>
+        </div>
+
+        <div class="grid grid-cols-3 border border-hairline">
+          <div class="p-md border-l border-hairline flex flex-col justify-between gap-md bg-surface">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">תיקון עצמי</span>
+              <span class="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+            </div>
+            <div class="flex flex-col gap-sm">
+              <span data-design-text-token="readout-md" class="font-readout text-readout-md text-on-surface tabular-nums" dir="ltr">₪80–120</span>
+              <div class="w-full h-2 bg-surface-alt relative overflow-hidden">
+                <div class="h-full bg-tertiary w-[10%]"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-md border-l border-hairline flex flex-col justify-between gap-md bg-surface">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">טכנאי</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">ביקור + חלק</span>
+            </div>
+            <div class="flex flex-col gap-sm">
+              <span data-design-text-token="readout-md" class="font-readout text-readout-md text-on-surface tabular-nums" dir="ltr">₪350–550</span>
+              <div class="w-full h-2 bg-surface-alt relative overflow-hidden">
+                <div class="h-full bg-primary w-[28%]"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-md flex flex-col justify-between gap-md bg-surface">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">מכשיר חדש</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">דגם מקביל</span>
+            </div>
+            <div class="flex flex-col gap-sm">
+              <span data-design-text-token="readout-md" class="font-readout text-readout-md text-on-surface tabular-nums" dir="ltr">₪2,400</span>
+              <div class="w-full h-2 bg-surface-alt relative overflow-hidden">
+                <div class="h-full bg-primary w-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Likely Causes (Numbered List 01–03 with Percentages) -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center gap-md">
+          <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted uppercase">N° 02 — הגורמים הסבירים</span>
+          <span class="h-[1px] flex-1 bg-hairline" aria-hidden="true"></span>
+        </div>
+
+        <div class="border-t border-hairline">
+          <div class="py-md border-b border-hairline flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg numeral-outline tabular-nums select-none" dir="ltr">01</span>
+              <div class="flex flex-col gap-xs">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">משאבת ניקוז סתומה</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">מטבעות, סיבים או אבנית החוסמים את מדחף המשאבה</p>
+              </div>
+            </div>
+            <span data-design-text-token="readout-md" class="font-readout text-readout-md text-on-surface tabular-nums" dir="ltr">65%</span>
+          </div>
+
+          <div class="py-md border-b border-hairline flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg numeral-outline tabular-nums select-none" dir="ltr">02</span>
+              <div class="flex flex-col gap-xs">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">צינור ניקוז מקופל</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">כיפוף בגב המכונה או סתימה חלקית בחיבור לביוב</p>
+              </div>
+            </div>
+            <span data-design-text-token="readout-md" class="font-readout text-readout-md text-on-surface tabular-nums" dir="ltr">20%</span>
+          </div>
+
+          <div class="py-md border-b border-hairline flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg numeral-outline tabular-nums select-none" dir="ltr">03</span>
+              <div class="flex flex-col gap-xs">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">תקלה בכרטיס הפיקוד</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">ממסר פיקוד שאינו מעביר מתח למשאבת הריקון</p>
+              </div>
+            </div>
+            <span data-design-text-token="readout-md" class="font-readout text-readout-md text-on-surface tabular-nums" dir="ltr">15%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sheet Footer Line -->
+      <footer class="pt-sm flex items-center justify-between text-on-surface-muted">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">
+          נוצר ב-Fix or Replace · <span dir="ltr" class="inline-block">fixorreplace.co.il</span>
+        </span>
+        <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase" dir="ltr">DOC N° 09</span>
+      </footer>
+
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      const copyBtn = document.getElementById('copy-link-btn');
+      const feedback = document.getElementById('copy-feedback');
+      if (copyBtn && feedback) {
+        copyBtn.addEventListener('click', function () {
+          feedback.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

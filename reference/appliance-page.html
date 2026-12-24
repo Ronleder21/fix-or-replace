@@ -1,0 +1,588 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03 — אשף אבחון · המכשיר שלך (שלב 1 מתוך 3) | Fix or Replace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0E0E0E',
+        'on-primary': '#F4F1EA',
+        'secondary': '#2A2A2A',
+        'tertiary': '#FFC400',
+        'on-tertiary': '#0E0E0E',
+        'neutral': '#6B6B6B',
+        'surface': '#F4F1EA',
+        'surface-alt': '#E9E4D8',
+        'surface-inverse': '#0E0E0E',
+        'on-surface': '#0E0E0E',
+        'on-surface-muted': '#6B6B6B',
+        'on-surface-inverse': '#F4F1EA',
+        'hairline': '#CFC8BA',
+        'hairline-inverse': '#3A3A3A',
+        'readout': '#FFC400',
+        'error': '#C2410C',
+        'verdict-fix': '#FFC400',
+        'verdict-technician': '#0E0E0E',
+        'verdict-replace': '#C2410C',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'md': '12px',
+        'lg': '24px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '32px',
+        'xl': '64px',
+        '2xl': '120px',
+        'gutter': '24px',
+        'page-margin': '80px',
+      },
+      fontFamily: {
+        'display': ['"Handjet"', 'sans-serif'],
+        'headline': ['"Handjet"', 'sans-serif'],
+        'readout': ['"Handjet"', 'sans-serif'],
+        'label': ['"Handjet"', 'sans-serif'],
+        'body': ['"Heebo"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['176px', { lineHeight: '0.82', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'display-lg': ['112px', { lineHeight: '0.88', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-lg': ['64px', { lineHeight: '0.95', fontWeight: '600' }],
+        'headline-md': ['40px', { lineHeight: '1', fontWeight: '500' }],
+        'readout-xl': ['200px', { lineHeight: '0.8', fontWeight: '300' }],
+        'readout-md': ['48px', { lineHeight: '1', fontWeight: '400' }],
+        'label-caps': ['15px', { lineHeight: '1', letterSpacing: '0.14em', fontWeight: '600' }],
+        'body-lg': ['20px', { lineHeight: '1.55', fontWeight: '300' }],
+        'body-md': ['17px', { lineHeight: '1.6', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-md': ['15px', { lineHeight: '1.2', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'surface-enter': '420ms',
+        'surface-exit': '240ms',
+        'readout-count': '900ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.7, 0.1, 1)',
+        'surface-exit': 'ease-in',
+        'readout-count': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Handjet:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] overflow-x-hidden antialiased flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. NAV BAR (IDENTICAL TO OTHER SCREENS) -->
+  <header class="bg-surface border-b border-hairline sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-page-margin h-[80px] flex items-center justify-between gap-lg">
+      <!-- Right (RTL start): Brand Wordmark + Links -->
+      <div class="flex items-center gap-xl">
+        <a href="#top" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" dir="ltr">
+          <span class="inline-block w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-tight">Fix or Replace</span>
+        </a>
+        <nav aria-label="ניווט ראשי" class="flex items-center gap-lg">
+          <a href="#how-it-works" class="font-body text-label-md text-on-surface hover:text-on-surface-muted transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">איך זה עובד</span>
+          </a>
+          <a href="#guides" class="font-body text-label-md text-on-surface hover:text-on-surface-muted transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">מדריכים</span>
+          </a>
+          <a href="#technicians" class="font-body text-label-md text-on-surface hover:text-on-surface-muted transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">לטכנאים</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Left (RTL end): Auth & Primary CTA -->
+      <div class="flex items-center gap-md">
+        <button data-component-id="button-ghost" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-sm h-[52px] px-7 rounded-full bg-transparent text-on-surface border border-hairline hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-md" class="font-body text-label-md">התחברות</span>
+        </button>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm h-[52px] px-7 rounded-full bg-tertiary text-on-tertiary hover:bg-primary hover:text-tertiary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-md" class="font-body text-label-md">התחל אבחון</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1 flex flex-col">
+    <!-- 2. WIZARD PROGRESS TRACK (3 STEPS, RIGHT TO LEFT) -->
+    <nav aria-label="שלבי האבחון" class="bg-surface border-b border-hairline">
+      <div class="max-w-[1440px] mx-auto px-page-margin">
+        <ol class="grid grid-cols-3 border-x border-hairline">
+          <!-- Step 01 (Current — Yellow Dot) -->
+          <li class="px-lg py-md border-l border-hairline flex items-center justify-between gap-sm bg-surface-alt" aria-current="step">
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface tabular-nums" dir="ltr">01</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">המכשיר שלך</span>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+          </li>
+
+          <!-- Step 02 (Upcoming) -->
+          <li class="px-lg py-md border-l border-hairline flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted tabular-nums" dir="ltr">02</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-muted">גיל ומחיר</span>
+            </div>
+          </li>
+
+          <!-- Step 03 (Upcoming) -->
+          <li class="px-lg py-md flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted tabular-nums" dir="ltr">03</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-muted">סימפטומים</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- 3. MAIN AREA: 8-COLUMN APPLIANCE SELECTION + 4-COLUMN STICKY BONE SUMMARY -->
+    <section class="bg-surface flex-1">
+      <div class="max-w-[1440px] mx-auto px-page-margin">
+        <div class="grid grid-cols-12 border-x border-hairline">
+
+          <!-- Right 8 Columns -->
+          <div class="col-span-8 py-xl pl-lg pr-lg border-l border-hairline flex flex-col gap-2xl relative">
+            <span class="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 font-label text-label-caps text-on-surface-muted select-none" aria-hidden="true">+</span>
+
+            <!-- N° 01.1 — סוג המכשיר -->
+            <div class="flex flex-col gap-lg">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center gap-md">
+                  <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted uppercase" dir="ltr">N° 01.1 — סוג המכשיר</span>
+                  <span class="h-[1px] flex-1 bg-hairline" aria-hidden="true"></span>
+                </div>
+
+                <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface">איזה מכשיר התקלקל?</h1>
+              </div>
+
+              <!-- 8 Selectable Appliance Cards -->
+              <div id="appliance-grid" class="grid grid-cols-4 gap-md items-stretch" role="radiogroup" aria-label="בחירת סוג מכשיר">
+                <!-- 1. מכונת כביסה (Selected) -->
+                <button type="button" data-appliance-card aria-pressed="true" class="h-full border border-primary bg-primary text-on-primary rounded-md p-md flex flex-col items-start justify-between gap-lg text-right transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                    <circle cx="12" cy="13" r="4"></circle>
+                    <path d="M8 6h2"></path>
+                  </svg>
+                  <span data-design-text-token="label-md" class="font-body text-label-md">מכונת כביסה</span>
+                </button>
+
+                <!-- 2. מייבש כביסה -->
+                <button type="button" data-appliance-card aria-pressed="false" class="h-full border border-hairline bg-surface text-on-surface hover:border-primary rounded-md p-md flex flex-col items-start justify-between gap-lg text-right transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                    <circle cx="12" cy="13" r="4"></circle>
+                    <path d="M12 9v8"></path>
+                  </svg>
+                  <span data-design-text-token="label-md" class="font-body text-label-md">מייבש כביסה</span>
+                </button>
+
+                <!-- 3. מקרר -->
+                <button type="button" data-appliance-card aria-pressed="false" class="h-full border border-hairline bg-surface text-on-surface hover:border-primary rounded-md p-md flex flex-col items-start justify-between gap-lg text-right transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+                    <path d="M5 10h14M9 6v2M9 14v3"></path>
+                  </svg>
+                  <span data-design-text-token="label-md" class="font-body text-label-md">מקרר</span>
+                </button>
+
+                <!-- 4. מקפיא -->
+                <button type="button" data-appliance-card aria-pressed="false" class="h-full border border-hairline bg-surface text-on-surface hover:border-primary rounded-md p-md flex flex-col items-start justify-between gap-lg text-right transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2v20M2 12h20M17 7l-5 5-5-5M7 17l5-5 5 5"></path>
+                  </svg>
+                  <span data-design-text-token="label-md" class="font-body text-label-md">מקפיא</span>
+                </button>
+
+                <!-- 5. מדיח כלים -->
+                <button type="button" data-appliance-card aria-pressed="false" class="h-full border border-hairline bg-surface text-on-surface hover:border-primary rounded-md p-md flex flex-col items-start justify-between gap-lg text-right transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                    <path d="M3 9h18M8 14h8M10 17h4"></path>
+                  </svg>
+                  <span data-design-text-token="label-md" class="font-body text-label-md">מדיח כלים</span>
+                </button>
+
+                <!-- 6. תנור / כיריים -->
+                <button type="button" data-appliance-card aria-pressed="false" class="h-full border border-hairline bg-surface text-on-surface hover:border-primary rounded-md p-md flex flex-col items-start justify-between gap-lg text-right transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                    <path d="M3 9h18"></path>
+                    <rect x="7" y="12" width="10" height="5" rx="1"></rect>
+                  </svg>
+                  <span data-design-text-token="label-md" class="font-body text-label-md">תנור / כיריים</span>
+                </button>
+
+                <!-- 7. מזגן -->
+                <button type="button" data-appliance-card aria-pressed="false" class="h-full border border-hairline bg-surface text-on-surface hover:border-primary rounded-md p-md flex flex-col items-start justify-between gap-lg text-right transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="5" width="20" height="8" rx="2"></rect>
+                    <path d="M6 16c0 1.5-1 2.5-1 4M12 16c0 1.5-1 2.5-1 4M18 16c0 1.5-1 2.5-1 4"></path>
+                  </svg>
+                  <span data-design-text-token="label-md" class="font-body text-label-md">מזגן</span>
+                </button>
+
+                <!-- 8. מיקרוגל -->
+                <button type="button" data-appliance-card aria-pressed="false" class="h-full border border-hairline bg-surface text-on-surface hover:border-primary rounded-md p-md flex flex-col items-start justify-between gap-lg text-right transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                    <rect x="5" y="9" width="10" height="6" rx="1"></rect>
+                    <path d="M18 10v4"></path>
+                  </svg>
+                  <span data-design-text-token="label-md" class="font-body text-label-md">מיקרוגל</span>
+                </button>
+              </div>
+
+              <div>
+                <a href="#brand-model" class="inline-flex items-center font-body text-body-sm text-on-surface-muted hover:text-on-surface underline underline-offset-4 transition-colors duration-state-change ease-state-change">
+                  + מכשיר אחר
+                </a>
+              </div>
+            </div>
+
+            <!-- N° 01.2 — יצרן ודגם -->
+            <div id="brand-model" class="flex flex-col gap-lg pt-xl border-t border-hairline">
+              <div class="flex items-center gap-md">
+                <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted uppercase" dir="ltr">N° 01.2 — יצרן ודגם</span>
+                <span class="h-[1px] flex-1 bg-hairline" aria-hidden="true"></span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter items-start">
+                <!-- Searchable Brand Dropdown (shown open with brands list) -->
+                <div class="flex flex-col gap-sm relative">
+                  <label for="brand-input" data-design-text-token="label-md" class="font-body text-label-md text-on-surface">יצרן</label>
+                  <div class="relative">
+                    <input id="brand-input" type="text" value="Bosch" dir="ltr" aria-expanded="true" aria-controls="brand-dropdown" class="w-full h-[56px] pr-md pl-[44px] rounded-sm bg-surface text-on-surface text-right border-2 border-primary font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <svg class="w-4 h-4 text-on-surface absolute left-md top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="18 15 12 9 6 15"></polyline>
+                    </svg>
+                  </div>
+
+                  <!-- Open Brand List -->
+                  <ul id="brand-dropdown" role="listbox" aria-label="רשימת יצרנים" class="w-full bg-surface border border-hairline rounded-sm py-xs flex flex-col" dir="ltr">
+                    <li role="option" aria-selected="true" class="px-md py-sm bg-surface-alt font-body text-body-sm text-on-surface flex items-center justify-between">
+                      <span>Bosch</span>
+                      <span class="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+                    </li>
+                    <li role="option" aria-selected="false" class="px-md py-sm hover:bg-surface-alt font-body text-body-sm text-on-surface-muted cursor-pointer">Samsung</li>
+                    <li role="option" aria-selected="false" class="px-md py-sm hover:bg-surface-alt font-body text-body-sm text-on-surface-muted cursor-pointer">LG</li>
+                    <li role="option" aria-selected="false" class="px-md py-sm hover:bg-surface-alt font-body text-body-sm text-on-surface-muted cursor-pointer">Electrolux</li>
+                    <li role="option" aria-selected="false" class="px-md py-sm hover:bg-surface-alt font-body text-body-sm text-on-surface-muted cursor-pointer">Whirlpool</li>
+                    <li role="option" aria-selected="false" class="px-md py-sm hover:bg-surface-alt font-body text-body-sm text-on-surface-muted cursor-pointer">Beko</li>
+                    <li role="option" aria-selected="false" class="px-md py-sm hover:bg-surface-alt font-body text-body-sm text-on-surface-muted cursor-pointer">Siemens</li>
+                    <li role="option" aria-selected="false" class="px-md py-sm hover:bg-surface-alt font-body text-body-sm text-on-surface-muted cursor-pointer">AEG</li>
+                  </ul>
+                </div>
+
+                <!-- Model Series Input -->
+                <div class="flex flex-col gap-sm">
+                  <label for="model-series-input" data-design-text-token="label-md" class="font-body text-label-md text-on-surface">שם / סדרת הדגם</label>
+                  <input id="model-series-input" type="text" value="Serie 6" dir="ltr" class="w-full h-[56px] px-md rounded-sm bg-surface text-on-surface text-right border border-hairline font-body text-body-md focus:outline-none focus:border-2 focus:border-primary focus:ring-0">
+                </div>
+              </div>
+
+              <!-- Autocomplete Suggestion Chip -->
+              <div class="flex items-center justify-between gap-md bg-surface-alt border border-hairline rounded-full px-lg py-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+                  האם התכוונתם ל-<span class="font-medium inline-block" dir="ltr">Bosch Serie 6 WAN28280IL</span>?
+                </span>
+                <button type="button" class="inline-flex items-center justify-center h-[36px] px-5 rounded-full bg-primary text-on-primary hover:bg-secondary transition-colors duration-state-change ease-state-change shrink-0">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">כן, זה הדגם</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- N° 01.3 — מזהים טכניים (לא חובה, אבל משפר את הדיוק) -->
+            <div class="flex flex-col gap-lg pt-xl border-t border-hairline">
+              <div class="flex flex-col gap-sm">
+                <div class="flex items-center gap-md">
+                  <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted uppercase" dir="ltr">N° 01.3 — מזהים טכניים (לא חובה, אבל משפר את הדיוק)</span>
+                  <span class="h-[1px] flex-1 bg-hairline" aria-hidden="true"></span>
+                </div>
+
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                  אפשר למצוא את המספרים על מדבקת הדגם — בדרך כלל בתוך הדלת, בגב המכשיר או במגירת האבקה.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-12 gap-gutter items-start">
+                <!-- Right 8 cols: 2-Column Grid of Optional Identifier Inputs -->
+                <div class="col-span-8 grid grid-cols-2 gap-md">
+                  <!-- 1. מק״ט / מספר דגם -->
+                  <div class="flex flex-col gap-xs">
+                    <label for="id-model" class="flex items-center justify-between gap-xs">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">מק״ט / מספר דגם (<span dir="ltr">Model No. / E-Nr</span>)</span>
+                      <span class="w-4 h-4 rounded-full border border-hairline text-on-surface-muted inline-flex items-center justify-center font-label text-label-caps shrink-0" title="מופיע בראש מדבקת הדגם">?</span>
+                    </label>
+                    <input id="id-model" type="text" value="WAN28280IL/01" dir="ltr" class="w-full h-[56px] px-md rounded-sm bg-surface text-on-surface border border-hairline font-headline text-body-lg focus:outline-none focus:border-2 focus:border-primary focus:ring-0 tabular-nums">
+                  </div>
+
+                  <!-- 2. מספר סידורי -->
+                  <div class="flex flex-col gap-xs">
+                    <label for="id-serial" class="flex items-center justify-between gap-xs">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">מספר סידורי (<span dir="ltr">Serial No. / FD</span>)</span>
+                      <span class="w-4 h-4 rounded-full border border-hairline text-on-surface-muted inline-flex items-center justify-center font-label text-label-caps shrink-0" title="מספר סידורי ייחודי">?</span>
+                    </label>
+                    <input id="id-serial" type="text" value="FD 9905 012345" dir="ltr" class="w-full h-[56px] px-md rounded-sm bg-surface text-on-surface border border-hairline font-headline text-body-lg focus:outline-none focus:border-2 focus:border-primary focus:ring-0 tabular-nums">
+                  </div>
+
+                  <!-- 3. קוד מוצר -->
+                  <div class="flex flex-col gap-xs">
+                    <label for="id-pnc" class="flex items-center justify-between gap-xs">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">קוד מוצר (<span dir="ltr">Product Code / PNC</span>)</span>
+                      <span class="w-4 h-4 rounded-full border border-hairline text-on-surface-muted inline-flex items-center justify-center font-label text-label-caps shrink-0" title="קוד PNC בן 9 ספרות">?</span>
+                    </label>
+                    <input id="id-pnc" type="text" placeholder="לדוגמה: 914 535 210" dir="ltr" class="w-full h-[56px] px-md rounded-sm bg-surface text-on-surface border border-hairline font-headline text-body-lg placeholder:font-body placeholder:text-body-sm placeholder:text-on-surface-muted focus:outline-none focus:border-2 focus:border-primary focus:ring-0 tabular-nums">
+                  </div>
+
+                  <!-- 4. ברקוד -->
+                  <div class="flex flex-col gap-xs">
+                    <label for="id-ean" class="flex items-center justify-between gap-xs">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">ברקוד (<span dir="ltr">EAN</span>)</span>
+                      <span class="w-4 h-4 rounded-full border border-hairline text-on-surface-muted inline-flex items-center justify-center font-label text-label-caps shrink-0" title="מספר ברקוד בן 13 ספרות">?</span>
+                    </label>
+                    <input id="id-ean" type="text" placeholder="13 ספרות" dir="ltr" class="w-full h-[56px] px-md rounded-sm bg-surface text-on-surface border border-hairline font-headline text-body-lg placeholder:font-body placeholder:text-body-sm placeholder:text-on-surface-muted focus:outline-none focus:border-2 focus:border-primary focus:ring-0 tabular-nums">
+                  </div>
+
+                  <!-- 5. קוד אנרגיה -->
+                  <div class="flex flex-col gap-xs">
+                    <label for="id-eprel" class="flex items-center justify-between gap-xs">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">קוד אנרגיה (<span dir="ltr">EPREL / QR</span>)</span>
+                      <span class="w-4 h-4 rounded-full border border-hairline text-on-surface-muted inline-flex items-center justify-center font-label text-label-caps shrink-0" title="מתוך תווית דירוג האנרגיה">?</span>
+                    </label>
+                    <input id="id-eprel" type="text" placeholder="מתוך תווית האנרגיה" dir="ltr" class="w-full h-[56px] px-md rounded-sm bg-surface text-on-surface border border-hairline font-headline text-body-lg placeholder:font-body placeholder:text-body-sm placeholder:text-on-surface-muted focus:outline-none focus:border-2 focus:border-primary focus:ring-0 tabular-nums">
+                  </div>
+
+                  <!-- 6. תאריך ייצור -->
+                  <div class="flex flex-col gap-xs">
+                    <label for="id-date" class="flex items-center justify-between gap-xs">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">תאריך ייצור (אם מופיע)</span>
+                      <span class="w-4 h-4 rounded-full border border-hairline text-on-surface-muted inline-flex items-center justify-center font-label text-label-caps shrink-0" title="חודש ושנה">?</span>
+                    </label>
+                    <input id="id-date" type="text" placeholder="MM/YYYY" dir="ltr" class="w-full h-[56px] px-md rounded-sm bg-surface text-on-surface border border-hairline font-headline text-body-lg placeholder:font-body placeholder:text-body-sm placeholder:text-on-surface-muted focus:outline-none focus:border-2 focus:border-primary focus:ring-0 tabular-nums">
+                  </div>
+                </div>
+
+                <!-- Left 4 cols: Rating Plate Line Drawing Illustration -->
+                <figure class="col-span-4 border border-hairline rounded-md p-md bg-surface flex flex-col gap-sm">
+                  <svg class="w-full h-auto" viewBox="0 0 220 260" fill="none" aria-label="איור מדבקת דגם עם סימון מיקום הדגם, המספר הסידורי והברקוד">
+                    <!-- Sticker Rectangle -->
+                    <rect x="20" y="16" width="180" height="170" rx="4" stroke="#0E0E0E" stroke-width="1.5"></rect>
+                    <!-- Header line -->
+                    <line x1="34" y1="36" x2="110" y2="36" stroke="#0E0E0E" stroke-width="1.5"></line>
+                    <!-- Yellow Highlight on Model (01) -->
+                    <rect x="32" y="48" width="116" height="22" rx="2" fill="#FFC400" fill-opacity="0.35" stroke="#FFC400" stroke-width="1.5"></rect>
+                    <line x1="38" y1="59" x2="132" y2="59" stroke="#0E0E0E" stroke-width="1.5"></line>
+                    <!-- Serial / FD line (02) -->
+                    <line x1="34" y1="88" x2="140" y2="88" stroke="#0E0E0E" stroke-width="1.5"></line>
+                    <line x1="34" y1="102" x2="112" y2="102" stroke="#CFC8BA" stroke-width="1.5"></line>
+                    <!-- Barcode (03) -->
+                    <g stroke="#0E0E0E" stroke-width="1.5">
+                      <line x1="34" y1="126" x2="34" y2="162"></line>
+                      <line x1="40" y1="126" x2="40" y2="162"></line>
+                      <line x1="45" y1="126" x2="45" y2="162"></line>
+                      <line x1="52" y1="126" x2="52" y2="162"></line>
+                      <line x1="56" y1="126" x2="56" y2="162"></line>
+                      <line x1="63" y1="126" x2="63" y2="162"></line>
+                      <line x1="69" y1="126" x2="69" y2="162"></line>
+                      <line x1="74" y1="126" x2="74" y2="162"></line>
+                      <line x1="81" y1="126" x2="81" y2="162"></line>
+                      <line x1="86" y1="126" x2="86" y2="162"></line>
+                      <line x1="93" y1="126" x2="93" y2="162"></line>
+                    </g>
+                    <!-- QR Code -->
+                    <rect x="142" y="124" width="40" height="40" stroke="#0E0E0E" stroke-width="1.5"></rect>
+                    <rect x="148" y="130" width="10" height="10" stroke="#0E0E0E" stroke-width="1.5"></rect>
+                    <rect x="166" y="130" width="10" height="10" stroke="#0E0E0E" stroke-width="1.5"></rect>
+                    <rect x="148" y="148" width="10" height="10" stroke="#0E0E0E" stroke-width="1.5"></rect>
+                    <!-- Callout Badges 01, 02, 03 -->
+                    <circle cx="176" cy="59" r="10" fill="#FFC400" stroke="#0E0E0E" stroke-width="1.25"></circle>
+                    <text x="176" y="63" text-anchor="middle" font-family="Handjet, sans-serif" font-size="11" font-weight="600" fill="#0E0E0E">01</text>
+
+                    <circle cx="176" cy="88" r="10" fill="#F4F1EA" stroke="#0E0E0E" stroke-width="1.25"></circle>
+                    <text x="176" y="92" text-anchor="middle" font-family="Handjet, sans-serif" font-size="11" font-weight="600" fill="#0E0E0E">02</text>
+
+                    <circle cx="114" cy="144" r="10" fill="#F4F1EA" stroke="#0E0E0E" stroke-width="1.25"></circle>
+                    <text x="114" y="148" text-anchor="middle" font-family="Handjet, sans-serif" font-size="11" font-weight="600" fill="#0E0E0E">03</text>
+
+                    <!-- Legend at bottom -->
+                    <text x="20" y="212" font-family="Handjet, sans-serif" font-size="13" font-weight="600" fill="#0E0E0E">01 Model</text>
+                    <text x="20" y="232" font-family="Handjet, sans-serif" font-size="13" font-weight="500" fill="#6B6B6B">02 Serial / FD</text>
+                    <text x="20" y="252" font-family="Handjet, sans-serif" font-size="13" font-weight="500" fill="#6B6B6B">03 EAN</text>
+                  </svg>
+                </figure>
+              </div>
+            </div>
+
+            <!-- N° 01.4 — זיהוי מהיר בצילום -->
+            <div class="flex flex-col gap-md pt-xl border-t border-hairline">
+              <div class="flex items-center gap-md">
+                <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted uppercase" dir="ltr">N° 01.4 — זיהוי מהיר בצילום</span>
+                <span class="h-[1px] flex-1 bg-hairline" aria-hidden="true"></span>
+              </div>
+
+              <!-- Wide Dashed-Hairline Rectangle on Bone -->
+              <div class="bg-surface-alt border border-dashed border-hairline rounded-md p-lg flex items-center justify-between gap-lg">
+                <div class="flex items-start gap-md">
+                  <svg class="w-7 h-7 text-on-surface shrink-0 mt-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
+                    <circle cx="12" cy="13" r="3"></circle>
+                  </svg>
+                  <div class="flex flex-col gap-xs">
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">צלמו את מדבקת הדגם</h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">
+                      נזהה את היצרן, הדגם והמק״ט אוטומטית
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-sm shrink-0">
+                  <button data-component-id="button-ghost" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-sm h-[48px] px-6 rounded-full bg-surface text-on-surface border border-hairline hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span data-design-text-token="label-md" class="font-body text-label-md">צילום</span>
+                  </button>
+
+                  <button data-component-id="button-ghost" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-sm h-[48px] px-6 rounded-full bg-surface text-on-surface border border-hairline hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span data-design-text-token="label-md" class="font-body text-label-md">העלאת תמונה</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Identified Confirmation Strip -->
+              <div class="border border-hairline rounded-sm px-md py-sm bg-surface flex items-center gap-sm">
+                <svg class="w-4 h-4 text-on-surface shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+                  זוהה: <span class="font-medium inline-block" dir="ltr">Bosch Serie 6 · WAN28280IL · FD 9905</span>
+                </span>
+              </div>
+
+              <!-- Skip Model Link -->
+              <div class="pt-xs">
+                <a href="#next-step" class="inline-flex items-center font-body text-body-sm text-on-surface-muted hover:text-on-surface underline underline-offset-4 transition-colors duration-state-change ease-state-change">
+                  לא מוצאים את הדגם? אפשר להמשיך גם בלי — נאבחן לפי סוג המכשיר
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Left 4 Columns: Sticky Summary Panel on Bone -->
+          <aside class="col-span-4 py-xl px-lg">
+            <div class="sticky top-[104px] bg-surface-alt text-on-surface border border-hairline rounded-md p-lg flex flex-col gap-lg relative">
+              <span class="absolute top-sm left-sm font-label text-label-caps text-secondary select-none" aria-hidden="true">+</span>
+
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface border-b border-hairline pb-md">
+                האבחון שלך עד עכשיו
+              </h2>
+
+              <!-- Compact 5-line Summary -->
+              <div class="flex flex-col gap-xs text-right">
+                <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-secondary">
+                  סוג המוצר: <span class="font-medium text-on-surface">מכונת כביסה</span>
+                </p>
+                <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-secondary">
+                  יצרן: <span class="font-medium text-on-surface inline-block" dir="ltr">Bosch</span>
+                </p>
+                <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-secondary">
+                  שם הדגם: <span class="font-medium text-on-surface inline-block" dir="ltr">Serie 6 WAN28280IL</span>
+                </p>
+                <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-secondary">
+                  מק״ט: <span class="font-medium text-on-surface tabular-nums inline-block" dir="ltr">WAN28280IL/01</span>
+                </p>
+                <p data-design-text-token="body-md" class="font-body text-body-md leading-normal text-secondary">
+                  מספר סידורי: <span class="font-medium text-on-surface tabular-nums inline-block" dir="ltr">FD 9905 012345</span>
+                </p>
+              </div>
+
+              <!-- Small Black Readout Tag -->
+              <div class="bg-surface-inverse text-readout rounded-sm px-md py-sm flex items-center justify-between gap-md" dir="ltr">
+                <span data-design-text-token="label-caps" class="font-label text-label-caps text-readout tabular-nums uppercase">STEP 01 / 03</span>
+                <span class="w-2 h-2 rounded-full bg-readout" aria-hidden="true"></span>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BOTTOM BAR -->
+    <div id="next-step" class="bg-surface border-t border-hairline">
+      <div class="max-w-[1440px] mx-auto px-page-margin py-lg flex items-center justify-between gap-lg">
+        <!-- Right (RTL start): Cancel -->
+        <button data-component-id="button-ghost" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-sm h-[52px] px-7 rounded-full bg-transparent text-on-surface border border-hairline hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-md" class="font-body text-label-md">→ ביטול</span>
+        </button>
+
+        <!-- Left (RTL end): Continue -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm h-[52px] px-7 rounded-full bg-tertiary text-on-tertiary hover:bg-primary hover:text-tertiary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-md" class="font-body text-label-md">המשך לגיל ומחיר ←</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- 6. FOOTER (IDENTICAL TO OTHER SCREENS) -->
+  <footer class="bg-surface border-t border-hairline">
+    <div class="max-w-[1440px] mx-auto px-page-margin py-lg flex items-center justify-between gap-lg">
+      <div class="flex items-center gap-lg">
+        <a href="#top" class="font-headline text-headline-md text-on-surface" dir="ltr">Fix or Replace</a>
+        <nav aria-label="ניווט תחתון" class="flex items-center gap-lg">
+          <a href="#how-it-works" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">איך זה עובד</a>
+          <a href="#guides" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">מדריכים</a>
+          <a href="#technicians" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change ease-state-change">לטכנאים</a>
+        </nav>
+      </div>
+
+      <span data-design-text-token="label-caps" class="font-label text-label-caps text-on-surface-muted uppercase" dir="ltr">
+        © 2026 FIX OR REPLACE · SIGNAL EDITORIAL
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const cards = document.querySelectorAll('[data-appliance-card]');
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          cards.forEach(function (c) {
+            c.setAttribute('aria-pressed', 'false');
+            c.classList.remove('border-primary', 'bg-primary', 'text-on-primary');
+            c.classList.add('border-hairline', 'bg-surface', 'text-on-surface');
+          });
+          card.setAttribute('aria-pressed', 'true');
+          card.classList.remove('border-hairline', 'bg-surface', 'text-on-surface');
+          card.classList.add('border-primary', 'bg-primary', 'text-on-primary');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
