@@ -241,7 +241,8 @@ There are two families with a clear division of roles.
   - Thin **crop marks** at card corners.
   - A **black ticker strip** scrolling "// לתקן לבד // להזמין טכנאי // להחליף לחדש //".
 - The wizard uses a two-column layout: the question area (8 columns) and a sticky "summary so far" panel on bone (4 columns).
-- **Desktop website only for now** (1440px canvas). A mobile version is out of scope for this phase.
+- **Desktop first** (1440px canvas), and every page must also work at mobile width (375px). The breakpoint is 768px.
+- Below 768px: columns, cards and grids stack into one column, the page margin drops to 20px, display type gets smaller, and the navbar collapses into a hamburger menu. Nothing overflows sideways.
 
 ## Elevation & Depth
 
@@ -289,7 +290,7 @@ The design is flat and printed. Depth comes from **layering**, not shadows: type
 - Keep one yellow gesture per screen.
 - Let hairline grids, white space and oversized numerals do the decorating.
 - Use candid black-and-white photos of real technicians and handymen at work, keeping only the yellow tools in colour.
-- Keep every screen RTL and in Hebrew. Design for desktop web (1440px) first.
+- Keep every screen RTL and in Hebrew. Design for desktop web (1440px) first, then check at 375px.
 
 **Don't**
 - No gradients, glassmorphism, neon glows or heavy shadows.
