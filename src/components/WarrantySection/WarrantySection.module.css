@@ -1,0 +1,16 @@
+.title {
+  font: var(--text-headline-md);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.note {
+  padding: var(--space-md);
+  background: var(--color-surface-alt);
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+}

@@ -1,7 +1,7 @@
 # פירוק לרכיבים
 
 סוגים: **Shared** מופיע בכמה עמודים, **Reusable** חוזר באותו עמוד, **Section** מקטע עצמאי.
-הרכיבים של דף הבית ושל שלב 1 באשף כבר נבנו.
+הרכיבים של דף הבית ושל שלושת שלבי האשף כבר נבנו.
 
 ## דף הבית (LandingPage)
 
@@ -33,7 +33,15 @@
 | ApplianceTypeSection | Section | אשף שלב 1 | בחירת סוג המכשיר מתוך ApplianceCard |
 | BrandModelSection | Section | אשף שלב 1 | יצרן, דגם והצעת דגם |
 | IdentifiersSection | Section | אשף שלב 1 | מזהים טכניים ואיור המדבקה, נפתח בלחיצה |
-| SymptomChip | Reusable | אשף שלב 3 | סימפטום לבחירה |
+| WizardSection | Shared | שלושת שלבי האשף | תווית, כותרת ותוכן של שאלה |
+| StickerPhotoSection | Section | אשף שלב 1 | צילום מדבקת הדגם |
+| AgeSection | Section | אשף שלב 2 | שנת קנייה וגיל המכשיר |
+| PriceSection | Section | אשף שלב 2 | מחיר קנייה וערך נוכחי |
+| WarrantySection | Section | אשף שלב 2 | האם יש אחריות |
+| Chip | Shared | אשף שלבים 2 ו-3 | כפתור בחירה עם אייקון |
+| SymptomsSection | Section | אשף שלב 3 | 16 סימפטומים וקוד שגיאה |
+| DescriptionSection | Section | אשף שלב 3 | תיאור חופשי עד 500 תווים |
+| PhotosSection | Section | אשף שלב 3 | עד 3 תמונות |
 
 ## תוצאת אבחון (ResultPage)
 
@@ -49,7 +57,7 @@
 
 | רכיב | סוג | עמודים | תיאור |
 |---|---|---|---|
-| ReadoutStat | Shared | אזור אישי, ניהול | מספר צהוב על רקע שחור |
+| ReadoutStat | Shared | אשף שלב 2, אזור אישי, ניהול | מספר צהוב על רקע שחור |
 | DiagnosisCard | Reusable | אזור אישי | כרטיס אבחון עם פתיחה ושיתוף |
 | VerdictBadge | Reusable | אזור אישי | תגית לתקן, טכנאי או להחליף |
 | RequestsTable | Shared | אזור אישי, ניהול | טבלת פניות עם סטטוס |

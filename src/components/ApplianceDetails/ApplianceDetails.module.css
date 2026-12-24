@@ -22,3 +22,11 @@
   font-weight: var(--weight-medium);
   overflow-wrap: anywhere;
 }
+
+.highlight {
+  border-bottom: var(--border-signal);
+}
+
+.empty {
+  color: var(--color-on-surface-muted);
+}

@@ -1,6 +1,6 @@
 import FormField from '../FormField/FormField.jsx'
 import Icon from '../Icon/Icon.jsx'
-import SectionLabel from '../SectionLabel/SectionLabel.jsx'
+import WizardSection from '../WizardSection/WizardSection.jsx'
 import StickerDrawing from './StickerDrawing.jsx'
 import styles from './IdentifiersSection.module.css'
 
@@ -16,10 +16,7 @@ const fields = [
 // Optional details, closed by default to keep the step short
 export default function IdentifiersSection({ appliance, onChange }) {
   return (
-    <section className={styles.section}>
-      <SectionLabel number="01.4" line>
-        מזהים טכניים
-      </SectionLabel>
+    <WizardSection number="01.4" label="מזהים טכניים">
 
       <details className={styles.details}>
         <summary className={styles.summary}>
@@ -53,6 +50,6 @@ export default function IdentifiersSection({ appliance, onChange }) {
           </div>
         </div>
       </details>
-    </section>
+    </WizardSection>
   )
 }

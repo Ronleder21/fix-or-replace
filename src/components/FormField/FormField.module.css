@@ -39,6 +39,23 @@
   font: var(--text-code);
 }
 
+.codeLarge:not(:placeholder-shown) {
+  font: var(--text-headline-md);
+}
+
+.textarea {
+  display: block;
+  height: var(--textarea-height);
+  padding-block: var(--space-md);
+  resize: vertical;
+}
+
+.counter {
+  color: var(--color-on-surface-muted);
+  font: var(--text-body-sm);
+  text-align: left;
+}
+
 .selectWrapper {
   position: relative;
 }

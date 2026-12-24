@@ -16,6 +16,11 @@
     border-color var(--transition-state);
 }
 
+.button:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: default;
+}
+
 .primary {
   background: var(--color-tertiary);
   color: var(--color-on-tertiary);

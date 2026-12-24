@@ -5,6 +5,9 @@
 }
 
 .content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
   min-width: 0;
   padding: var(--space-xl) var(--space-lg);
   border-inline-end: var(--border-hairline);
@@ -25,6 +28,17 @@
   justify-content: space-between;
   gap: var(--space-md);
   padding-block: var(--space-lg);
+}
+
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.error {
+  color: var(--color-error);
 }
 
 @media (max-width: 1100px) {

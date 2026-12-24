@@ -1,18 +1,13 @@
 import ApplianceCard from '../ApplianceCard/ApplianceCard.jsx'
 import Button from '../Button/Button.jsx'
 import FormField from '../FormField/FormField.jsx'
-import SectionLabel from '../SectionLabel/SectionLabel.jsx'
+import WizardSection from '../WizardSection/WizardSection.jsx'
 import { applianceTypes } from '../../data/appliances.js'
 import styles from './ApplianceTypeSection.module.css'
 
 export default function ApplianceTypeSection({ type, otherName, onSelect, onOtherNameChange }) {
   return (
-    <section className={styles.section}>
-      <SectionLabel number="01.1" line>
-        סוג המכשיר
-      </SectionLabel>
-      <h1 className={styles.title}>איזה מכשיר התקלקל?</h1>
-
+    <WizardSection number="01.1" label="סוג המכשיר" title="איזה מכשיר התקלקל?">
       <div className={styles.grid} role="group" aria-label="בחירת סוג מכשיר">
         {applianceTypes.map((item) => (
           <ApplianceCard
@@ -40,6 +35,6 @@ export default function ApplianceTypeSection({ type, otherName, onSelect, onOthe
           </Button>
         </div>
       )}
-    </section>
+    </WizardSection>
   )
 }

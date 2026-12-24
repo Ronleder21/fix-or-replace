@@ -35,7 +35,7 @@
   --text-body-md: 400 17px/1.6 var(--font-body);
   --text-body-sm: 400 14px/1.5 var(--font-body);
   --text-label-md: 500 15px/1.2 var(--font-body);
-  --text-code: 400 22px/1.2 var(--font-display);
+  --text-code: 600 26px/1.2 var(--font-display);
   --weight-medium: 500;
   --weight-semibold: 600;
   --tracking-display: -0.01em;
@@ -60,6 +60,7 @@
   --border-hairline: 1px solid var(--color-hairline);
   --border-hairline-inverse: 1px solid var(--color-hairline-inverse);
   --border-dashed: 1px dashed var(--color-on-surface-muted);
+  --border-signal: 2px solid var(--color-tertiary);
   --border-ink: 2px solid var(--color-primary);
   --border-accent: 6px solid var(--color-tertiary);
   --focus-ring: 2px solid var(--color-primary);
@@ -70,9 +71,15 @@
   --button-height: 52px;
   --button-padding: 28px;
   --input-height: 56px;
+  --textarea-height: 160px;
+  --field-max-width: 448px;
+  --chip-height: 48px;
+  --thumb-size: 96px;
+  --thumb-button-size: 28px;
   --avatar-size: 32px;
   --icon-button-size: 44px;
   --dot-size: 8px;
+  --opacity-disabled: 0.5;
   --layer-nav: 30;
   --icon-sm: 16px;
   --icon-md: 32px;

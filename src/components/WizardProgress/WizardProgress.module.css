@@ -25,12 +25,16 @@
 }
 
 .step a:hover {
+  text-decoration: underline;
+  text-underline-offset: var(--space-xs);
+}
+
+.reached {
   color: var(--color-on-surface);
 }
 
 .current {
   background: var(--color-surface-alt);
-  color: var(--color-on-surface);
 }
 
 .label {

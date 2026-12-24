@@ -10,8 +10,8 @@
 - [x] אישור הפירוק לרכיבים (`docs/components.md`)
 - [x] LandingPage
 - [x] AppliancePage
-- [ ] AgePricePage (אין עיצוב ב-Stitch, בונים באותו סגנון)
-- [ ] SymptomsPage
+- [x] AgePricePage (אין עיצוב ב-Stitch, בונים באותו סגנון)
+- [x] SymptomsPage
 - [ ] ResultPage
 - [ ] GuidePage
 - [ ] TechnicianPage

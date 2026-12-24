@@ -58,6 +58,70 @@ const icons = {
   ),
   check: <path d="M20 6 9 17l-5-5" />,
   chevronDown: <path d="M6 9l6 6 6-6" />,
+  // Symptoms
+  noPower: <path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" />,
+  noise: <path d="M2 12h2M6 8v8M10 4v16M14 7v10M18 9v6M22 12h-2" />,
+  leak: <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />,
+  noDrain: <path d="M4 10h12a4 4 0 0 1 4 4v6M4 14h10a2 2 0 0 1 2 2v4M8 6l4-4 4 4" />,
+  errorCode: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M14 9h-4v6h4M10 12h3" />
+    </>
+  ),
+  burning: <path d="M8 18c0-2 2-3 2-5s-2-3-2-5M12 18c0-2 2-3 2-5s-2-3-2-5M16 18c0-2 2-3 2-5s-2-3-2-5" />,
+  drumStuck: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <rect x="9" y="9" width="6" height="6" />
+    </>
+  ),
+  doorLocked: (
+    <>
+      <rect x="3" y="11" width="18" height="11" rx="2" />
+      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+    </>
+  ),
+  vibration: (
+    <>
+      <rect x="7" y="5" width="10" height="14" rx="1" />
+      <path d="M3 8l2 2-2 2 2 2-2 2M21 8l-2 2 2 2-2 2 2 2" />
+    </>
+  ),
+  noHeat: (
+    <>
+      <path d="M10 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" />
+      <path d="M18 7v10M15 14l3 3 3-3" />
+    </>
+  ),
+  overheat: (
+    <>
+      <path d="M10 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" />
+      <path d="M18 17V7M15 10l3-3 3 3" />
+    </>
+  ),
+  tripsPower: <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />,
+  noCooling: (
+    <>
+      <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14" />
+      <path d="M2 2l20 20" />
+    </>
+  ),
+  ice: <path d="M12 2v20M2 12h20M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4" />,
+  blinking: (
+    <>
+      <path d="M9 18h6M10 22h4M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
+      <path d="M2 8h2M20 8h2M12 1v1" />
+    </>
+  ),
+  stopsMidway: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M10 9v6M14 9v6" />
+    </>
+  ),
+
+  // Interface and process
   diagnose: (
     <>
       <circle cx="11" cy="11" r="7" />

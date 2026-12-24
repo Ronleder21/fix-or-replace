@@ -1,0 +1,14 @@
+.result {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-hairline);
+  border-radius: var(--radius-sm);
+  font: var(--text-body-sm);
+  overflow-wrap: anywhere;
+}
+
+.file {
+  color: var(--color-on-surface-muted);
+}
