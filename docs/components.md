@@ -7,16 +7,17 @@ Navbar, Footer ו-Button כבר נבנו. כל השאר הוא הצעה שמחכ
 
 | רכיב | סוג | עמודים | תיאור |
 |---|---|---|---|
-| Navbar | Shared | כל העמודים הרגילים | לוגו, קישורים, התחברות וכפתור אבחון |
-| Footer | Shared | כל העמודים הרגילים | לוגו וקישורים |
+| Navbar | Shared | כל העמודים | לוגו, קישורים, התחברות וכפתור אבחון |
+| Footer | Shared | כל העמודים | לוגו וקישורים |
 | Button | Shared | כל העמודים | כפתור צהוב, שחור או קו מתאר |
 | SectionLabel | Shared | כל העמודים | תווית מספור עם קו דק |
 | Ticker | Shared | בית, תוצאה | פס שחור עם שלוש ההמלצות |
 | PhotoBanner | Shared | בית, תוצאה | חצי שחור עם טקסט וחצי תמונה |
-| Hero | Section | בית | כותרת ענקית, טכנאי ועיגול צהוב |
-| HowItWorks | Section | בית | שלושת השלבים |
+| HeroSection | Section | בית | כותרת ענקית, טכנאי ועיגול צהוב |
+| HowItWorksSection | Section | בית | שלושת השלבים |
 | ApplianceCard | Reusable | בית, אשף שלב 1 | אייקון ושם של מכשיר |
-| StatsRow | Section | בית | שלושה מספרים גדולים |
+| AppliancesSection | Section | בית | גריד של ApplianceCard |
+| StatsSection | Section | בית | שלושה מספרים גדולים |
 
 ## אשף אבחון (AppliancePage, AgePricePage, SymptomsPage)
 
@@ -34,11 +35,11 @@ Navbar, Footer ו-Button כבר נבנו. כל השאר הוא הצעה שמחכ
 
 | רכיב | סוג | עמודים | תיאור |
 |---|---|---|---|
-| VerdictHero | Section | תוצאה | ההמלצה והפעולה הראשית |
+| VerdictSection | Section | תוצאה | ההמלצה והפעולה הראשית |
 | ScorePanel | Shared | תוצאה, שיתוף | לוח שחור עם ציון הכדאיות |
 | CostComparison | Shared | תוצאה, שיתוף | השוואת שלוש העלויות |
 | CauseList | Shared | תוצאה, שיתוף | הגורמים הסבירים באחוזים |
-| QuoteCheck | Section | תוצאה | סליידר לבדיקת הצעת מחיר |
+| QuoteCheckSection | Section | תוצאה | סליידר לבדיקת הצעת מחיר |
 
 ## האזור האישי (DashboardPage)
 
@@ -49,3 +50,18 @@ Navbar, Footer ו-Button כבר נבנו. כל השאר הוא הצעה שמחכ
 | VerdictBadge | Reusable | אזור אישי | תגית לתקן, טכנאי או להחליף |
 | RequestsTable | Shared | אזור אישי, ניהול | טבלת פניות עם סטטוס |
 | EmptyState | Section | אזור אישי | הודעה למשתמש בלי אבחונים |
+
+## עמודים נוספים
+
+| רכיב | סוג | עמודים | תיאור |
+|---|---|---|---|
+| AuthLayout | Shared | התחברות, הרשמה | טופס בצד אחד ותמונה בצד השני |
+| SocialButtons | Shared | התחברות, הרשמה | המשך עם Google או Apple |
+| GuideStep | Reusable | מדריך | מספר, הוראה ותמונה |
+| PartCard | Section | מדריך | החלק, המק"ט והמחיר |
+| ManualsList | Section | מדריך | חוברות היצרן להורדה |
+| TechnicianForm | Section | טכנאי | טופס הפנייה |
+| FairPricePanel | Section | טכנאי | טווח מחיר הוגן באזור |
+| ShareToolbar | Section | שיתוף | העתקת קישור, וואטסאפ ו-PDF |
+| ToggleRow | Reusable | פרופיל | שורת התראה עם מתג |
+| AdminSidebar | Section | ניהול | תפריט צד של הניהול |
