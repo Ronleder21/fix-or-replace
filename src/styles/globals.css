@@ -64,6 +64,7 @@
   --button-padding: 28px;
   --input-height: 56px;
   --avatar-size: 32px;
+  --icon-button-size: 44px;
   --dot-size: 8px;
   --layer-nav: 30;
 
@@ -113,6 +114,24 @@ img {
 :focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--space-xs);
+}
+
+/* Narrow screens: the same tokens with smaller values, so pages adapt without extra rules */
+@media (max-width: 768px) {
+  :root {
+    --text-display-xl: 700 80px/0.88 var(--font-display);
+    --text-display-lg: 600 56px/0.92 var(--font-display);
+    --text-headline-lg: 600 44px/0.95 var(--font-display);
+    --text-headline-md: 500 32px/1 var(--font-display);
+    --text-readout-xl: 300 112px/0.8 var(--font-display);
+    --text-readout-md: 400 40px/1 var(--font-display);
+    --text-body-lg: 300 18px/1.55 var(--font-body);
+    --space-xl: 40px;
+    --space-2xl: 64px;
+    --space-gutter: 16px;
+    --space-page-margin: 20px;
+    --nav-height: 64px;
+  }
 }
 
 /* Shared page container: 1440px wide with the page margin */

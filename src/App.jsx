@@ -29,19 +29,17 @@ export default function App() {
         <Route path="/diagnosis/result" element={<ResultPage />} />
         <Route path="/guide" element={<GuidePage />} />
         <Route path="/technician" element={<TechnicianPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/share/:token" element={<SharePage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
 
       <Route element={<Layout user={demoUser} />}>
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/admin" element={<AdminPage />} />
       </Route>
-
-      {/* Screens designed without the regular Navbar and Footer */}
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/register" element={<RegisterPage />} />
-      <Route path="/share/:token" element={<SharePage />} />
-      <Route path="/admin" element={<AdminPage />} />
     </Routes>
   )
 }
