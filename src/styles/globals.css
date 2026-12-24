@@ -1,0 +1,130 @@
+/* Design tokens derived from DESIGN.md. Every style in the app uses these variables. */
+:root {
+  /* Colors */
+  --color-primary: #0e0e0e;
+  --color-on-primary: #f4f1ea;
+  --color-secondary: #2a2a2a;
+  --color-tertiary: #ffc400;
+  --color-on-tertiary: #0e0e0e;
+  --color-surface: #f4f1ea;
+  --color-surface-alt: #e9e4d8;
+  --color-surface-inverse: #0e0e0e;
+  --color-on-surface: #0e0e0e;
+  --color-on-surface-muted: #6b6b6b;
+  --color-on-surface-inverse: #f4f1ea;
+  --color-hairline: #cfc8ba;
+  --color-hairline-inverse: #3a3a3a;
+  --color-readout: #ffc400;
+  --color-error: #c2410c;
+  --color-verdict-fix: #ffc400;
+  --color-verdict-technician: #0e0e0e;
+  --color-verdict-replace: #c2410c;
+
+  /* Typography: weight size/line-height family */
+  --font-display: 'Handjet', sans-serif;
+  --font-body: 'Heebo', sans-serif;
+  --text-display-xl: 700 176px/0.82 var(--font-display);
+  --text-display-lg: 600 112px/0.88 var(--font-display);
+  --text-headline-lg: 600 64px/0.95 var(--font-display);
+  --text-headline-md: 500 40px/1 var(--font-display);
+  --text-readout-xl: 300 200px/0.8 var(--font-display);
+  --text-readout-md: 400 48px/1 var(--font-display);
+  --text-label-caps: 600 15px/1 var(--font-display);
+  --text-body-lg: 300 20px/1.55 var(--font-body);
+  --text-body-md: 400 17px/1.6 var(--font-body);
+  --text-body-sm: 400 14px/1.5 var(--font-body);
+  --text-label-md: 500 15px/1.2 var(--font-body);
+  --tracking-display: -0.01em;
+  --tracking-wordmark: -0.025em;
+  --tracking-caps: 0.14em;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 32px;
+  --space-xl: 64px;
+  --space-2xl: 120px;
+  --space-gutter: 24px;
+  --space-page-margin: 80px;
+
+  /* Shape */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --radius-full: 999px;
+  --border-hairline: 1px solid var(--color-hairline);
+  --border-hairline-inverse: 1px solid var(--color-hairline-inverse);
+  --focus-ring: 2px solid var(--color-primary);
+
+  /* Sizes */
+  --page-max-width: 1440px;
+  --nav-height: 80px;
+  --button-height: 52px;
+  --button-padding: 28px;
+  --input-height: 56px;
+  --avatar-size: 32px;
+  --dot-size: 8px;
+  --layer-nav: 30;
+
+  /* Motion */
+  --transition-state: 160ms ease-out;
+  --transition-enter: 420ms cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font: var(--text-body-md);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--space-xs);
+}
+
+/* Shared page container: 1440px wide with the page margin */
+.container {
+  max-width: var(--page-max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-page-margin);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
