@@ -1,0 +1,147 @@
+.hero {
+  border-bottom: var(--border-hairline);
+}
+
+.wrapper {
+  position: relative;
+}
+
+.edgeLabel {
+  position: absolute;
+  top: 50%;
+  left: var(--space-lg);
+  color: var(--color-on-surface-muted);
+  font: var(--text-label-caps);
+  letter-spacing: var(--tracking-caps);
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  border-inline: var(--border-hairline);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  padding: var(--space-xl) var(--space-lg);
+  border-inline-end: var(--border-hairline);
+}
+
+.title {
+  font: var(--text-display-xl);
+  letter-spacing: var(--tracking-display);
+}
+
+.titleLine {
+  display: block;
+}
+
+.titleLine + .titleLine {
+  margin-top: var(--space-md);
+}
+
+.underline {
+  display: inline-block;
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--border-accent);
+}
+
+.lead {
+  margin-top: var(--space-lg);
+  font: var(--text-body-lg);
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.image {
+  width: 100%;
+  max-width: var(--hero-image-width);
+  height: var(--hero-image-height);
+  object-fit: cover;
+  object-position: top;
+}
+
+/* The panel overlaps the bottom of the photo */
+.readout {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  width: 88%;
+  max-width: var(--hero-readout-width);
+  margin-top: calc(-1 * var(--space-lg));
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-surface-inverse);
+  color: var(--color-on-surface-inverse);
+  border-radius: var(--radius-md);
+}
+
+.readoutTitle {
+  font: var(--text-body-sm);
+}
+
+.readoutCaption {
+  margin-top: var(--space-xs);
+  font: var(--text-label-caps);
+  letter-spacing: var(--tracking-caps);
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.readoutValue {
+  color: var(--color-readout);
+  font: var(--text-readout-md);
+}
+
+/* No room for the edge label once the page margin is all that is left */
+@media (max-width: 1280px) {
+  .edgeLabel {
+    display: none;
+  }
+}
+
+/* The two columns need about 1100px for the giant headline */
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .text {
+    border-inline-end: 0;
+    border-bottom: var(--border-hairline);
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    border-inline: 0;
+  }
+
+  .text,
+  .visual {
+    padding-inline: 0;
+  }
+
+  .readout {
+    padding-inline: var(--space-md);
+  }
+}

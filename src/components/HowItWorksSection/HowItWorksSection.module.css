@@ -1,0 +1,132 @@
+.section {
+  padding-block: var(--space-2xl);
+  border-bottom: var(--border-hairline);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-md);
+  border-bottom: var(--border-hairline);
+}
+
+.title {
+  font: var(--text-headline-md);
+}
+
+/* The drawing stretches with the page; the steps use the same proportions, so text stays inside the frames */
+.diagram {
+  position: relative;
+  height: var(--process-height);
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: var(--process-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lines * {
+  vector-effect: non-scaling-stroke;
+}
+
+.lines circle {
+  fill: var(--color-primary);
+  stroke: none;
+}
+
+.band {
+  fill: var(--color-tertiary);
+  stroke: none;
+}
+
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, var(--process-step-width));
+  justify-content: center;
+  gap: var(--process-step-gap);
+  height: 100%;
+  margin: 0;
+  padding: var(--process-inset) 0;
+  list-style: none;
+}
+
+/* Rows: icon, title on the yellow band, text */
+.step {
+  display: grid;
+  grid-template-rows: var(--process-icon-row) var(--process-band) 1fr;
+  place-items: center;
+  padding-inline: var(--space-md);
+  text-align: center;
+}
+
+.stepTitle {
+  font: var(--text-headline-sm);
+  white-space: nowrap;
+}
+
+.stepText {
+  color: var(--color-secondary);
+  text-wrap: pretty;
+}
+
+/* No room for the drawing: each step becomes a simple box */
+@media (max-width: 1100px) {
+  .diagram {
+    height: auto;
+  }
+
+  .lines {
+    display: none;
+  }
+
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-gutter);
+    height: auto;
+    padding: 0;
+  }
+
+  .step {
+    grid-template-rows: auto;
+    align-content: start;
+    justify-items: stretch;
+    padding: 0 0 var(--space-lg);
+    border: var(--border-ink);
+    border-radius: var(--radius-sm);
+  }
+
+  .icon {
+    justify-self: center;
+    padding-block: var(--space-lg);
+  }
+
+  .stepTitle {
+    padding: var(--space-md) var(--space-sm);
+    background: var(--color-tertiary);
+    white-space: normal;
+  }
+
+  .stepText {
+    padding: var(--space-md) var(--space-md) 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .icon {
+    padding-block: var(--space-md);
+  }
+}

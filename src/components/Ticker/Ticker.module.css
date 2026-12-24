@@ -1,0 +1,29 @@
+.ticker {
+  display: flex;
+  align-items: center;
+  height: var(--ticker-height);
+  overflow: hidden;
+  background: var(--color-surface-inverse);
+  color: var(--color-readout);
+}
+
+.track {
+  display: flex;
+  flex-shrink: 0;
+  animation: scroll var(--ticker-duration) linear infinite;
+}
+
+.half {
+  display: flex;
+  gap: var(--space-lg);
+  padding-inline-end: var(--space-lg);
+  font: var(--text-label-caps);
+  letter-spacing: var(--tracking-caps);
+  white-space: nowrap;
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(50%);
+  }
+}

@@ -27,6 +27,7 @@
   --text-display-lg: 600 112px/0.88 var(--font-display);
   --text-headline-lg: 600 64px/0.95 var(--font-display);
   --text-headline-md: 500 40px/1 var(--font-display);
+  --text-headline-sm: 500 32px/1 var(--font-display);
   --text-readout-xl: 300 200px/0.8 var(--font-display);
   --text-readout-md: 400 48px/1 var(--font-display);
   --text-label-caps: 600 15px/1 var(--font-display);
@@ -55,6 +56,8 @@
   --radius-full: 999px;
   --border-hairline: 1px solid var(--color-hairline);
   --border-hairline-inverse: 1px solid var(--color-hairline-inverse);
+  --border-ink: 2px solid var(--color-primary);
+  --border-accent: 6px solid var(--color-tertiary);
   --focus-ring: 2px solid var(--color-primary);
 
   /* Sizes */
@@ -67,9 +70,27 @@
   --icon-button-size: 44px;
   --dot-size: 8px;
   --layer-nav: 30;
+  --icon-md: 32px;
+  --icon-lg: 40px;
+  --icon-stroke: 1.5;
+  --ticker-height: 48px;
+  --hero-image-width: 420px;
+  --hero-image-height: 480px;
+  --hero-readout-width: 370px;
+  --banner-image-height: 520px;
+
+  /* Process drawing on the landing page: must match the SVG in ProcessLines.jsx */
+  --process-height: 340px;
+  --process-inset: 20px;
+  --process-step-width: 26.5625%;
+  --process-step-gap: 2.34375%;
+  --process-icon-row: 109px;
+  --process-band: 52px;
+  --process-stroke: 2;
 
   /* Motion */
   --transition-state: 160ms ease-out;
+  --ticker-duration: 56s;
   --transition-enter: 420ms cubic-bezier(0.2, 0.7, 0.1, 1);
 }
 
@@ -116,6 +137,15 @@ img {
   outline-offset: var(--space-xs);
 }
 
+/* Small laptops and tablets */
+@media (max-width: 1279px) {
+  :root {
+    --text-display-xl: 700 140px/0.84 var(--font-display);
+    --text-display-lg: 600 88px/0.9 var(--font-display);
+    --space-page-margin: 40px;
+  }
+}
+
 /* Narrow screens: the same tokens with smaller values, so pages adapt without extra rules */
 @media (max-width: 768px) {
   :root {
@@ -131,7 +161,24 @@ img {
     --space-gutter: 16px;
     --space-page-margin: 20px;
     --nav-height: 64px;
+    --hero-image-height: 380px;
+    --banner-image-height: 280px;
   }
+}
+
+/* Keep linked sections clear of the sticky Navbar */
+section[id] {
+  scroll-margin-top: var(--nav-height);
+}
+
+/* Text for screen readers only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Shared page container: 1440px wide with the page margin */

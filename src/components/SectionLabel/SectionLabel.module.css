@@ -1,0 +1,17 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.label {
+  color: var(--color-on-surface-muted);
+  font: var(--text-label-caps);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.line {
+  flex: 1;
+  border-top: var(--border-hairline);
+}

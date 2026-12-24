@@ -7,8 +7,8 @@
 - [x] קבצי עזר: CLAUDE.md, PRD, מפת אתר, קבצי HTML
 - [x] Navbar, Footer, Button ו-Layout
 - [x] ניווט בין כל העמודים
-- [ ] אישור הפירוק לרכיבים (`docs/components.md`)
-- [ ] LandingPage
+- [x] אישור הפירוק לרכיבים (`docs/components.md`)
+- [x] LandingPage
 - [ ] AppliancePage
 - [ ] AgePricePage (אין עיצוב ב-Stitch, בונים באותו סגנון)
 - [ ] SymptomsPage
