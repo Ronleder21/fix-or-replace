@@ -35,3 +35,19 @@
     padding: var(--space-md);
   }
 }
+
+.compact {
+  align-items: flex-start;
+  padding: var(--space-md);
+  text-align: start;
+}
+
+.compactName {
+  font: var(--text-label-md);
+}
+
+.selected {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}

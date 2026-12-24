@@ -42,6 +42,22 @@ const icons = {
       <path d="M10.5 11.5c1 1 2 1 3 0M10.5 14.5c1-1 2-1 3 0" />
     </>
   ),
+  freezer: <path d="M12 2v20M2 12h20M17 7l-5 5-5-5M7 17l5-5 5 5" />,
+  microwave: (
+    <>
+      <rect x="2" y="6" width="20" height="12" rx="2" />
+      <rect x="5" y="9" width="10" height="6" rx="1" />
+      <path d="M18 10v4" />
+    </>
+  ),
+  camera: (
+    <>
+      <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+      <circle cx="12" cy="13" r="3" />
+    </>
+  ),
+  check: <path d="M20 6 9 17l-5-5" />,
+  chevronDown: <path d="M6 9l6 6 6-6" />,
   diagnose: (
     <>
       <circle cx="11" cy="11" r="7" />

@@ -1,10 +1,9 @@
-import PagePlaceholder from '../components/PagePlaceholder/PagePlaceholder.jsx'
-
-const links = [
-  { label: 'המשך לסימפטומים', to: '/diagnosis/symptoms' },
-  { label: 'חזרה', to: '/diagnosis/appliance' },
-]
-
+// Temporary content; the frame around it comes from WizardLayout
 export default function AgePricePage() {
-  return <PagePlaceholder number="04a" title="אשף אבחון: גיל ומחיר" links={links} />
+  return (
+    <>
+      <h1>גיל ומחיר</h1>
+      <p>השלב הזה עוד בבנייה.</p>
+    </>
+  )
 }

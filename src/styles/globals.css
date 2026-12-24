@@ -35,6 +35,9 @@
   --text-body-md: 400 17px/1.6 var(--font-body);
   --text-body-sm: 400 14px/1.5 var(--font-body);
   --text-label-md: 500 15px/1.2 var(--font-body);
+  --text-code: 400 22px/1.2 var(--font-display);
+  --weight-medium: 500;
+  --weight-semibold: 600;
   --tracking-display: -0.01em;
   --tracking-wordmark: -0.025em;
   --tracking-caps: 0.14em;
@@ -56,6 +59,7 @@
   --radius-full: 999px;
   --border-hairline: 1px solid var(--color-hairline);
   --border-hairline-inverse: 1px solid var(--color-hairline-inverse);
+  --border-dashed: 1px dashed var(--color-on-surface-muted);
   --border-ink: 2px solid var(--color-primary);
   --border-accent: 6px solid var(--color-tertiary);
   --focus-ring: 2px solid var(--color-primary);
@@ -70,9 +74,11 @@
   --icon-button-size: 44px;
   --dot-size: 8px;
   --layer-nav: 30;
+  --icon-sm: 16px;
   --icon-md: 32px;
   --icon-lg: 40px;
   --icon-stroke: 1.5;
+  --sticker-width: 220px;
   --ticker-height: 48px;
   --hero-image-width: 420px;
   --hero-image-height: 480px;

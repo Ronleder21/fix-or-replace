@@ -1,0 +1,65 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.label {
+  font: var(--text-label-md);
+}
+
+.input {
+  width: 100%;
+  height: var(--input-height);
+  padding-inline: var(--space-md);
+  background: var(--color-surface);
+  border: var(--border-hairline);
+  border-radius: var(--radius-sm);
+  color: inherit;
+  font: var(--text-body-md);
+}
+
+.input::placeholder {
+  color: var(--color-on-surface-muted);
+  font: var(--text-body-sm);
+}
+
+.input:focus {
+  border-color: var(--color-primary);
+  outline: var(--focus-ring);
+  outline-offset: calc(var(--space-xs) / -2);
+}
+
+.input[aria-invalid] {
+  border-color: var(--color-error);
+}
+
+.code:not(:placeholder-shown) {
+  font: var(--text-code);
+}
+
+.selectWrapper {
+  position: relative;
+}
+
+/* Room on the left for the arrow */
+.select {
+  padding-inline-end: var(--space-xl);
+  appearance: none;
+  cursor: pointer;
+}
+
+.arrow {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--space-md);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.error {
+  color: var(--color-error);
+  font: var(--text-body-sm);
+}

@@ -1,7 +1,7 @@
 # פירוק לרכיבים
 
 סוגים: **Shared** מופיע בכמה עמודים, **Reusable** חוזר באותו עמוד, **Section** מקטע עצמאי.
-הרכיבים של דף הבית כבר נבנו.
+הרכיבים של דף הבית ושל שלב 1 באשף כבר נבנו.
 
 ## דף הבית (LandingPage)
 
@@ -30,6 +30,9 @@
 | ApplianceDetails | Shared | אשף, תוצאה, מדריך, טכנאי, אזור אישי, שיתוף, פרופיל | שורות סוג, דגם ושנה |
 | FormField | Shared | אשף, התחברות, הרשמה, טכנאי, פרופיל | תווית, שדה והודעת שגיאה |
 | PhotoUpload | Shared | אשף שלבים 1 ו-3 | אזור העלאת תמונה |
+| ApplianceTypeSection | Section | אשף שלב 1 | בחירת סוג המכשיר מתוך ApplianceCard |
+| BrandModelSection | Section | אשף שלב 1 | יצרן, דגם והצעת דגם |
+| IdentifiersSection | Section | אשף שלב 1 | מזהים טכניים ואיור המדבקה, נפתח בלחיצה |
 | SymptomChip | Reusable | אשף שלב 3 | סימפטום לבחירה |
 
 ## תוצאת אבחון (ResultPage)

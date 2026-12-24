@@ -28,7 +28,7 @@ export default function AppliancesSection() {
               number={`0${index + 1}`}
               name={appliance.name}
               icon={appliance.icon}
-              to="/diagnosis/appliance"
+              to={`/diagnosis/appliance?type=${appliance.icon}`}
             />
           ))}
         </div>

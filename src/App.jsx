@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout/Layout.jsx'
+import WizardLayout from './components/WizardLayout/WizardLayout.jsx'
 import AdminPage from './pages/AdminPage.jsx'
 import AgePricePage from './pages/AgePricePage.jsx'
 import AppliancePage from './pages/AppliancePage.jsx'
@@ -23,9 +24,11 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<LandingPage />} />
-        <Route path="/diagnosis/appliance" element={<AppliancePage />} />
-        <Route path="/diagnosis/details" element={<AgePricePage />} />
-        <Route path="/diagnosis/symptoms" element={<SymptomsPage />} />
+        <Route element={<WizardLayout />}>
+          <Route path="/diagnosis/appliance" element={<AppliancePage />} />
+          <Route path="/diagnosis/details" element={<AgePricePage />} />
+          <Route path="/diagnosis/symptoms" element={<SymptomsPage />} />
+        </Route>
         <Route path="/diagnosis/result" element={<ResultPage />} />
         <Route path="/guide" element={<GuidePage />} />
         <Route path="/technician" element={<TechnicianPage />} />

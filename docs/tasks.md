@@ -9,7 +9,7 @@
 - [x] ניווט בין כל העמודים
 - [x] אישור הפירוק לרכיבים (`docs/components.md`)
 - [x] LandingPage
-- [ ] AppliancePage
+- [x] AppliancePage
 - [ ] AgePricePage (אין עיצוב ב-Stitch, בונים באותו סגנון)
 - [ ] SymptomsPage
 - [ ] ResultPage

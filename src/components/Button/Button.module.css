@@ -43,3 +43,22 @@
 .ghost:hover {
   border-color: var(--color-primary);
 }
+
+/* Looks like a link inside text */
+.text {
+  height: auto;
+  padding-inline: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-on-surface-muted);
+  font: var(--text-body-sm);
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: var(--space-xs);
+  white-space: normal;
+}
+
+.text:hover {
+  color: var(--color-on-surface);
+}

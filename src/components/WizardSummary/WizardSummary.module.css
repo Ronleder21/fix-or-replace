@@ -1,0 +1,38 @@
+/* Stays in view next to the questions while scrolling */
+.summary {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-gutter));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  background: var(--color-surface-alt);
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.title {
+  padding-bottom: var(--space-md);
+  border-bottom: var(--border-hairline);
+  font: var(--text-headline-md);
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-surface-inverse);
+  border-radius: var(--radius-sm);
+  color: var(--color-readout);
+  font: var(--text-label-caps);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.dot {
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: var(--radius-full);
+  background: var(--color-readout);
+}
