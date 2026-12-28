@@ -31,6 +31,7 @@
   --text-readout-xl: 300 200px/0.8 var(--font-display);
   --text-readout-lg: 300 112px/0.82 var(--font-display);
   --text-readout-md: 400 48px/1 var(--font-display);
+  --text-readout-price: 400 84px/0.9 var(--font-display);
   --text-label-caps: 600 15px/1 var(--font-display);
   --text-body-lg: 300 20px/1.55 var(--font-body);
   --text-body-md: 400 17px/1.6 var(--font-body);
@@ -74,6 +75,7 @@
   --input-height: 56px;
   --textarea-height: 160px;
   --field-max-width: 448px;
+  --text-max-width: 560px;
   --chip-height: 48px;
   --thumb-size: 96px;
   --thumb-button-size: 28px;
@@ -178,6 +180,7 @@ img {
     --text-readout-xl: 300 112px/0.8 var(--font-display);
     --text-readout-lg: 300 88px/0.82 var(--font-display);
     --text-readout-md: 400 40px/1 var(--font-display);
+    --text-readout-price: 400 60px/0.9 var(--font-display);
     --text-body-lg: 300 18px/1.55 var(--font-body);
     --space-xl: 40px;
     --space-2xl: 64px;

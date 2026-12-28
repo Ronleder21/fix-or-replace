@@ -20,6 +20,11 @@
   font: var(--text-body-md);
 }
 
+/* Phone and email are written left to right, but start on the right like the other fields */
+.input[dir='ltr'] {
+  text-align: right;
+}
+
 .input::placeholder {
   color: var(--color-on-surface-muted);
   font: var(--text-body-sm);

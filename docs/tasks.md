@@ -14,7 +14,7 @@
 - [x] SymptomsPage
 - [x] ResultPage
 - [x] GuidePage
-- [ ] TechnicianPage
+- [x] TechnicianPage
 - [ ] LoginPage ו-RegisterPage, כולל הודעת שגיאה
 - [ ] DashboardPage, כולל מצב ריק
 - [ ] SharePage

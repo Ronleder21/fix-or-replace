@@ -1,0 +1,26 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: var(--color-surface-alt);
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.title {
+  padding-bottom: var(--space-md);
+  border-bottom: var(--border-hairline);
+  font: var(--text-headline-md);
+}
+
+.row {
+  margin-top: var(--space-xs);
+  color: var(--color-secondary);
+  overflow-wrap: anywhere;
+}
+
+.value {
+  color: var(--color-on-surface);
+  font-weight: var(--weight-medium);
+}

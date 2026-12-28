@@ -1,0 +1,50 @@
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.title {
+  font: var(--text-headline-lg);
+}
+
+.title:focus {
+  outline: none;
+}
+
+.text {
+  max-width: var(--text-max-width);
+  font: var(--text-body-lg);
+  text-wrap: pretty;
+}
+
+.list {
+  margin: 0;
+  border-top: var(--border-hairline);
+}
+
+.list div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding-block: var(--space-md);
+  border-bottom: var(--border-hairline);
+}
+
+.list dt {
+  flex-shrink: 0;
+  color: var(--color-on-surface-muted);
+}
+
+.list dd {
+  min-width: 0;
+  margin: 0;
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
