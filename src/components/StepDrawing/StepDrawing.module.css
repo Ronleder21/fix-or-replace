@@ -1,0 +1,47 @@
+.drawing {
+  display: block;
+  width: 100%;
+  height: var(--step-image-height);
+  padding: var(--space-md);
+  background: var(--color-surface-alt);
+  border: var(--border-hairline);
+  border-radius: var(--radius-sm);
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: var(--drawing-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.paper {
+  fill: var(--color-surface);
+}
+
+.yellow {
+  fill: var(--color-tertiary);
+}
+
+.ink {
+  fill: var(--color-primary);
+}
+
+.shade {
+  fill: var(--color-hairline);
+}
+
+/* Light of a flashlight */
+.beam {
+  fill: var(--color-tertiary);
+  stroke: none;
+  opacity: var(--opacity-disabled);
+}
+
+/* A hose is a thick ink line with a thinner light line on top */
+.hose {
+  stroke-width: var(--drawing-hose);
+}
+
+.hoseInside {
+  stroke: var(--color-surface);
+  stroke-width: var(--drawing-hose-inside);
+}

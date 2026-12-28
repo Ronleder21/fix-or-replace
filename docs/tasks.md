@@ -13,7 +13,7 @@
 - [x] AgePricePage (אין עיצוב ב-Stitch, בונים באותו סגנון)
 - [x] SymptomsPage
 - [x] ResultPage
-- [ ] GuidePage
+- [x] GuidePage
 - [ ] TechnicianPage
 - [ ] LoginPage ו-RegisterPage, כולל הודעת שגיאה
 - [ ] DashboardPage, כולל מצב ריק

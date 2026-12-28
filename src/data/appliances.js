@@ -68,3 +68,14 @@ export function getCurrentValue(appliance) {
 export function formatPrice(value) {
   return `₪${value.toLocaleString('en-US')}`
 }
+
+export function formatPriceRange({ min, max }) {
+  return `${formatPrice(min)}–${max.toLocaleString('en-US')}`
+}
+
+// Google search for a part or a manual of this appliance
+export function getSearchUrl(text, appliance) {
+  const model = appliance.modelNumber || appliance.series
+  const words = [text, getApplianceName(appliance), appliance.brand, model].filter(Boolean)
+  return `https://www.google.com/search?q=${encodeURIComponent(words.join(' '))}`
+}

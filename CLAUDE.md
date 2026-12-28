@@ -14,6 +14,7 @@
 - `src/styles/globals.css`: כל ה-CSS Variables
 - `src/App.jsx`: הניווט (React Router)
 - `src/assets/images/`: התמונות
+- `docs/guide-drawings.md`: מאגר האיורים של מדריכי התיקון, ואיך מוסיפים לו
 - `reference/`: עמודי ה-HTML מ-Stitch וצילומי המסך שלהם, להשוואה בלבד
 - `docs/prd.md`: מה האתר עושה
 - `docs/tasks.md`: מה בונים ובאיזה סדר

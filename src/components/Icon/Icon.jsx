@@ -57,6 +57,13 @@ const icons = {
     </>
   ),
   check: <path d="M20 6 9 17l-5-5" />,
+  warning: <path d="M12 3 2 21h20L12 3zM12 10v5M12 18h.01" />,
+  document: (
+    <>
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+      <path d="M14 2v6h6M9 15h6M9 11h3" />
+    </>
+  ),
   chevronDown: <path d="M6 9l6 6 6-6" />,
   // Symptoms
   noPower: <path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" />,

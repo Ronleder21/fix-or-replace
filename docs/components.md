@@ -1,7 +1,7 @@
 # פירוק לרכיבים
 
 סוגים: **Shared** מופיע בכמה עמודים, **Reusable** חוזר באותו עמוד, **Section** מקטע עצמאי.
-הרכיבים של דף הבית, של שלושת שלבי האשף ושל עמוד התוצאה כבר נבנו.
+הרכיבים של דף הבית, של שלושת שלבי האשף, של עמוד התוצאה ושל המדריך כבר נבנו.
 
 ## דף הבית (LandingPage)
 
@@ -39,7 +39,7 @@
 | PriceSection | Section | אשף שלב 2 | מחיר קנייה וערך נוכחי |
 | WarrantySection | Section | אשף שלב 2 | האם יש אחריות |
 | Chip | Shared | אשף שלבים 2 ו-3 | כפתור בחירה עם אייקון |
-| SymptomsSection | Section | אשף שלב 3 | 16 סימפטומים וקוד שגיאה |
+| SymptomsSection | Section | אשף שלב 3 | סימפטומים לפי סוג המכשיר וקוד שגיאה |
 | DescriptionSection | Section | אשף שלב 3 | תיאור חופשי עד 500 תווים |
 | PhotosSection | Section | אשף שלב 3 | עד 3 תמונות |
 
@@ -69,9 +69,13 @@
 |---|---|---|---|
 | AuthLayout | Shared | התחברות, הרשמה | טופס בצד אחד ותמונה בצד השני |
 | SocialButtons | Shared | התחברות, הרשמה | המשך עם Google או Apple |
-| GuideStep | Reusable | מדריך | מספר, הוראה ותמונה |
-| PartCard | Section | מדריך | החלק, המק"ט והמחיר |
-| ManualsList | Section | מדריך | חוברות היצרן להורדה |
+| GuideStep | Reusable | מדריך | מספר, הוראה ואיור |
+| StepDrawing | Reusable | מדריך | איור קו של שלב, מתוך מאגר האיורים |
+| PartCard | Section | מדריך | החלק והמחיר |
+| ManualsList | Section | מדריך | חיפוש חוברות היצרן לפי הדגם |
+| GuideHeader | Section | מדריך | שם המדריך, קושי, זמן, עלות וכלים |
+| SafetyStrip | Section | מדריך | פס אזהרה לפני שמתחילים |
+| TechnicianCard | Section | מדריך | מעבר לטכנאי למי שלא הצליח |
 | TechnicianForm | Section | טכנאי | טופס הפנייה |
 | FairPricePanel | Section | טכנאי | טווח מחיר הוגן באזור |
 | ShareToolbar | Section | שיתוף | העתקת קישור, וואטסאפ ו-PDF |

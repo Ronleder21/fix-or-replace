@@ -1,8 +1,6 @@
 import SectionLabel from '../SectionLabel/SectionLabel.jsx'
-import { formatPrice } from '../../data/appliances.js'
+import { formatPrice, formatPriceRange } from '../../data/appliances.js'
 import styles from './CostComparison.module.css'
-
-const formatRange = ({ min, max }) => `${formatPrice(min)}–${max.toLocaleString('en-US')}`
 
 export default function CostComparison({ ref, diagnosis }) {
   const { diy, technician, newPrice, verdict } = diagnosis
@@ -11,7 +9,7 @@ export default function CostComparison({ ref, diagnosis }) {
       id: 'fix',
       name: 'תיקון עצמי',
       tag: 'חלק בלבד',
-      price: diy ? formatRange(diy) : 'לא מומלץ',
+      price: diy ? formatPriceRange(diy) : 'לא מומלץ',
       share: diy ? diy.max / newPrice : 0,
       note: diy ? diy.note : 'התקלה הזאת דורשת טכנאי מוסמך',
     },
@@ -19,7 +17,7 @@ export default function CostComparison({ ref, diagnosis }) {
       id: 'technician',
       name: 'טכנאי',
       tag: 'ביקור + חלק',
-      price: formatRange(technician),
+      price: formatPriceRange(technician),
       share: technician.max / newPrice,
       note: technician.note,
     },

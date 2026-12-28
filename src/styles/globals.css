@@ -96,6 +96,10 @@
   --hero-image-height: 480px;
   --hero-readout-width: 370px;
   --banner-image-height: 520px;
+  --step-image-height: 320px;
+  --drawing-stroke: 2.5;
+  --drawing-hose: 18;
+  --drawing-hose-inside: 12;
 
   /* Process drawing on the landing page: must match the SVG in ProcessLines.jsx */
   --process-height: 340px;
@@ -182,6 +186,7 @@ img {
     --nav-height: 64px;
     --hero-image-height: 380px;
     --banner-image-height: 280px;
+    --step-image-height: 220px;
   }
 }
 

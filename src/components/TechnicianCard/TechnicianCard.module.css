@@ -1,0 +1,13 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: var(--color-surface-inverse);
+  border-radius: var(--radius-md);
+  color: var(--color-on-surface-inverse);
+}
+
+.title {
+  font: var(--text-headline-sm);
+}
