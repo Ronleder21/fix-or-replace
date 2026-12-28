@@ -1,0 +1,23 @@
+.badge {
+  display: inline-block;
+  flex-shrink: 0;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-full);
+  color: var(--color-on-primary);
+  font: var(--text-label-caps);
+  letter-spacing: var(--tracking-caps);
+  white-space: nowrap;
+}
+
+.fix {
+  background: var(--color-verdict-fix);
+  color: var(--color-on-tertiary);
+}
+
+.technician {
+  background: var(--color-verdict-technician);
+}
+
+.replace {
+  background: var(--color-verdict-replace);
+}

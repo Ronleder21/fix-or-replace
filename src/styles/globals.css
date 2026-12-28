@@ -29,6 +29,7 @@
   --text-headline-md: 500 40px/1 var(--font-display);
   --text-headline-sm: 500 32px/1 var(--font-display);
   --text-readout-xl: 300 200px/0.8 var(--font-display);
+  --text-readout-lg: 300 112px/0.82 var(--font-display);
   --text-readout-md: 400 48px/1 var(--font-display);
   --text-label-caps: 600 15px/1 var(--font-display);
   --text-body-lg: 300 20px/1.55 var(--font-body);
@@ -86,6 +87,10 @@
   --icon-lg: 40px;
   --icon-stroke: 1.5;
   --sticker-width: 220px;
+  --gauge-width: 320px;
+  --gauge-track: 2;
+  --gauge-stroke: 3;
+  --bar-height: 8px;
   --ticker-height: 48px;
   --hero-image-width: 420px;
   --hero-image-height: 480px;
@@ -167,6 +172,7 @@ img {
     --text-headline-lg: 600 44px/0.95 var(--font-display);
     --text-headline-md: 500 32px/1 var(--font-display);
     --text-readout-xl: 300 112px/0.8 var(--font-display);
+    --text-readout-lg: 300 88px/0.82 var(--font-display);
     --text-readout-md: 400 40px/1 var(--font-display);
     --text-body-lg: 300 18px/1.55 var(--font-body);
     --space-xl: 40px;

@@ -38,6 +38,11 @@
   text-wrap: balance;
 }
 
+.lead {
+  margin-top: var(--space-md);
+  font: var(--text-body-lg);
+}
+
 .image {
   width: 100%;
   height: var(--banner-image-height);

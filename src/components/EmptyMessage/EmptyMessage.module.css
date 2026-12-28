@@ -1,0 +1,17 @@
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  padding-block: var(--space-2xl);
+}
+
+.title {
+  font: var(--text-display-lg);
+  letter-spacing: var(--tracking-display);
+}
+
+.text {
+  color: var(--color-on-surface-muted);
+  font: var(--text-body-lg);
+}

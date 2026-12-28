@@ -6,12 +6,13 @@ import SymptomsSection from '../components/SymptomsSection/SymptomsSection.jsx'
 
 // Wizard, step 3
 export default function SymptomsPage() {
-  const { fault, updateFault } = useOutletContext()
+  const { appliance, fault, updateFault } = useOutletContext()
   const descriptionInput = useRef(null)
 
   return (
     <>
       <SymptomsSection
+        type={appliance.type}
         fault={fault}
         onChange={updateFault}
         onNotFound={() => descriptionInput.current.focus()}

@@ -2,10 +2,10 @@ import Button from '../Button/Button.jsx'
 import Chip from '../Chip/Chip.jsx'
 import FormField from '../FormField/FormField.jsx'
 import WizardSection from '../WizardSection/WizardSection.jsx'
-import { symptoms } from '../../data/symptoms.js'
+import { getSymptoms } from '../../data/symptoms.js'
 import styles from './SymptomsSection.module.css'
 
-export default function SymptomsSection({ fault, onChange, onNotFound }) {
+export default function SymptomsSection({ type, fault, onChange, onNotFound }) {
   function toggle(id) {
     const selected = fault.symptoms.includes(id)
       ? fault.symptoms.filter((item) => item !== id)
@@ -21,7 +21,7 @@ export default function SymptomsSection({ fault, onChange, onNotFound }) {
       lead="בחרו את כל מה שמתאים. אפשר יותר מאחד."
     >
       <div className={styles.grid} role="group" aria-label="סימפטומים אפשריים">
-        {symptoms.map((symptom) => (
+        {getSymptoms(type).map((symptom) => (
           <Chip
             key={symptom.id}
             icon={symptom.id}

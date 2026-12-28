@@ -2,7 +2,17 @@ import Button from '../Button/Button.jsx'
 import styles from './PhotoBanner.module.css'
 
 // Black text block next to a photo
-export default function PhotoBanner({ id, label, title, buttonLabel, buttonTo, image, imageAlt }) {
+export default function PhotoBanner({
+  id,
+  label,
+  title,
+  text,
+  buttonLabel,
+  buttonTo,
+  buttonVariant = 'primary',
+  image,
+  imageAlt,
+}) {
   return (
     <section id={id} className={styles.section}>
       <div className="container">
@@ -12,9 +22,12 @@ export default function PhotoBanner({ id, label, title, buttonLabel, buttonTo, i
               <span className={styles.dot} aria-hidden="true" />
               {label}
             </p>
-            <h2 className={styles.title}>{title}</h2>
             <div>
-              <Button to={buttonTo}>{buttonLabel}</Button>
+              <h2 className={styles.title}>{title}</h2>
+              {text && <p className={styles.lead}>{text}</p>}
+            </div>
+            <div>
+              <Button to={buttonTo} variant={buttonVariant}>{buttonLabel}</Button>
             </div>
           </div>
           <img className={styles.image} src={image} alt={imageAlt} />

@@ -1,14 +1,15 @@
-import { useState } from 'react'
-import { Outlet, useLocation, useSearchParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Outlet, useLocation, useNavigationType, useSearchParams } from 'react-router-dom'
 import Button from '../Button/Button.jsx'
 import WizardProgress from '../WizardProgress/WizardProgress.jsx'
 import WizardSummary from '../WizardSummary/WizardSummary.jsx'
 import { applianceTypes, emptyAppliance } from '../../data/appliances.js'
+import { getSavedAnswers, saveAnswers } from '../../data/savedAnswers.js'
 import { emptyFault, hasFaultInfo } from '../../data/symptoms.js'
 import { wizardSteps } from './wizardSteps.js'
 import styles from './WizardLayout.module.css'
 
-// The wizard opens empty. Only the landing page cards choose a type, e.g. ?type=fridge
+// A new diagnosis opens empty. Only the landing page cards choose a type, e.g. ?type=fridge
 function getStartAnswers(type) {
   const isKnown = applianceTypes.some((item) => item.id === type)
   return { appliance: { ...emptyAppliance, type: isKnown ? type : '' }, fault: emptyFault }
@@ -22,13 +23,22 @@ function getMissingMessage(step, appliance, fault) {
   return ''
 }
 
-// Frame for the three wizard steps. It holds the answers, so they are kept
-// when moving between steps. Steps read them with useOutletContext().
+// Frame for the three wizard steps. It holds the answers and saves every change,
+// so the result page can read them and the user can come back to them. Steps read them with useOutletContext().
 export default function WizardLayout() {
-  const { pathname } = useLocation()
+  const { pathname, state: linkState } = useLocation()
+  const navigationType = useNavigationType()
   const [searchParams] = useSearchParams()
-  const [{ appliance, fault }, setAnswers] = useState(() => getStartAnswers(searchParams.get('type')))
+  const [answers, setAnswers] = useState(() => {
+    // 'POP' is the browser's back / forward arrows or a refresh. The result page
+    // asks to keep the answers too. Any other way in starts a new diagnosis.
+    const isReturning = navigationType === 'POP' || linkState?.keepAnswers
+    return (isReturning && getSavedAnswers()) || getStartAnswers(searchParams.get('type'))
+  })
+  const { appliance, fault } = answers
   const [showError, setShowError] = useState(false)
+
+  useEffect(() => saveAnswers(answers), [answers])
 
   const updateAppliance = (changes) => {
     setShowError(false)

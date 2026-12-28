@@ -12,7 +12,7 @@
 - [x] AppliancePage
 - [x] AgePricePage (אין עיצוב ב-Stitch, בונים באותו סגנון)
 - [x] SymptomsPage
-- [ ] ResultPage
+- [x] ResultPage
 - [ ] GuidePage
 - [ ] TechnicianPage
 - [ ] LoginPage ו-RegisterPage, כולל הודעת שגיאה
