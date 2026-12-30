@@ -18,6 +18,9 @@ export const brands = ['Bosch', 'Samsung', 'LG', 'Electrolux', 'Whirlpool', 'Bek
 // Fixed, so the example numbers stay the same on every screen
 export const currentYear = 2026
 
+// Newest first, for the select fields
+export const purchaseYears = Array.from({ length: 27 }, (_, index) => String(currentYear - index))
+
 // The wizard always opens empty
 export const emptyAppliance = {
   type: '',

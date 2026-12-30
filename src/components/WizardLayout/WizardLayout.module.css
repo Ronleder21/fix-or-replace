@@ -13,8 +13,17 @@
   border-inline-end: var(--border-hairline);
 }
 
+/* As tall as the questions, so the summary can stay in view while scrolling */
 .side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gutter);
+  min-width: 0;
   padding: var(--space-xl) var(--space-lg);
+}
+
+.summary {
+  flex: 1;
 }
 
 .bar {
@@ -50,8 +59,18 @@
     border-inline-end: 0;
   }
 
+  /* One column: the saved appliances come before the questions, the summary after them */
   .side {
-    padding-top: 0;
+    display: contents;
+  }
+
+  .picker {
+    order: -1;
+    padding: var(--space-lg) var(--space-lg) 0;
+  }
+
+  .summary {
+    padding: 0 var(--space-lg) var(--space-xl);
   }
 }
 
@@ -61,7 +80,8 @@
   }
 
   .content,
-  .side {
+  .picker,
+  .summary {
     padding-inline: 0;
   }
 }

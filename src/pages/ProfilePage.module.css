@@ -1,0 +1,28 @@
+.header {
+  padding-block: var(--space-xl);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.title {
+  font: var(--text-display-lg);
+  letter-spacing: var(--tracking-display);
+}
+
+.toggles {
+  max-width: var(--form-max-width);
+  border-top: var(--border-hairline);
+}
+
+.note {
+  margin-top: var(--space-md);
+  color: var(--color-on-surface-muted);
+  font: var(--text-body-sm);
+}

@@ -1,10 +1,8 @@
 import FormField from '../FormField/FormField.jsx'
 import ReadoutStat from '../ReadoutStat/ReadoutStat.jsx'
 import WizardSection from '../WizardSection/WizardSection.jsx'
-import { currentYear, getAge, getApplianceType } from '../../data/appliances.js'
+import { getAge, getApplianceType, purchaseYears } from '../../data/appliances.js'
 import styles from './AgeSection.module.css'
-
-const years = Array.from({ length: 27 }, (_, index) => String(currentYear - index))
 
 // Hebrew uses the plural up to ten: 10 שנים, 12 שנה
 const yearsWord = (count) => (count > 10 ? 'שנה' : 'שנים')
@@ -24,7 +22,7 @@ export default function AgeSection({ appliance, onChange }) {
         <FormField
           label="שנת קנייה"
           placeholder="בחרו שנה"
-          options={years}
+          options={purchaseYears}
           value={appliance.year}
           onChange={(year) => onChange({ year })}
         />

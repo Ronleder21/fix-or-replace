@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Outlet, useLocation, useNavigationType, useSearchParams } from 'react-router-dom'
 import Button from '../Button/Button.jsx'
+import SavedAppliancePicker from '../SavedAppliancePicker/SavedAppliancePicker.jsx'
 import WizardProgress from '../WizardProgress/WizardProgress.jsx'
 import WizardSummary from '../WizardSummary/WizardSummary.jsx'
 import { applianceTypes, emptyAppliance } from '../../data/appliances.js'
+import { getHistory } from '../../data/history.js'
 import { getSavedAnswers, saveAnswers } from '../../data/savedAnswers.js'
 import { emptyFault, hasFaultInfo } from '../../data/symptoms.js'
 import { wizardSteps } from './wizardSteps.js'
@@ -12,7 +14,8 @@ import styles from './WizardLayout.module.css'
 // A new diagnosis opens empty. Only the landing page cards choose a type, e.g. ?type=fridge
 function getStartAnswers(type) {
   const isKnown = applianceTypes.some((item) => item.id === type)
-  return { appliance: { ...emptyAppliance, type: isKnown ? type : '' }, fault: emptyFault }
+  // The id tells a new diagnosis from a change in the same one
+  return { id: Date.now(), appliance: { ...emptyAppliance, type: isKnown ? type : '' }, fault: emptyFault }
 }
 
 // What still has to be answered before leaving the step, or '' when it can continue
@@ -25,7 +28,7 @@ function getMissingMessage(step, appliance, fault) {
 
 // Frame for the three wizard steps. It holds the answers and saves every change,
 // so the result page can read them and the user can come back to them. Steps read them with useOutletContext().
-export default function WizardLayout() {
+export default function WizardLayout({ user }) {
   const { pathname, state: linkState } = useLocation()
   const navigationType = useNavigationType()
   const [searchParams] = useSearchParams()
@@ -49,6 +52,12 @@ export default function WizardLayout() {
     setAnswers((previous) => ({ ...previous, fault: { ...previous.fault, ...changes } }))
   }
 
+  // A saved appliance replaces all the details, and the fault of the previous one is cleared
+  function selectSaved({ id: _savedId, ...saved }) {
+    updateAppliance(saved)
+    updateFault(emptyFault)
+  }
+
   const current = wizardSteps.findIndex((step) => step.path === pathname)
   const step = wizardSteps[current]
   const missingMessage = getMissingMessage(current + 1, appliance, fault)
@@ -63,7 +72,18 @@ export default function WizardLayout() {
             <Outlet context={{ appliance, updateAppliance, fault, updateFault }} />
           </div>
           <div className={styles.side}>
-            <WizardSummary appliance={appliance} step={current + 1} total={wizardSteps.length} />
+            {current === 0 && (
+              <div className={styles.picker}>
+                <SavedAppliancePicker
+                  appliances={user ? getHistory(user.email).appliances : null}
+                  current={appliance}
+                  onSelect={selectSaved}
+                />
+              </div>
+            )}
+            <div className={styles.summary}>
+              <WizardSummary appliance={appliance} step={current + 1} total={wizardSteps.length} />
+            </div>
           </div>
         </div>
       </div>
