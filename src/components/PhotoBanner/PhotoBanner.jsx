@@ -9,6 +9,7 @@ export default function PhotoBanner({
   text,
   buttonLabel,
   buttonTo,
+  buttonVariant = 'primary',
   secondLabel,
   secondTo,
   image,
@@ -28,7 +29,9 @@ export default function PhotoBanner({
               {text && <p className={styles.lead}>{text}</p>}
             </div>
             <div className={styles.actions}>
-              <Button to={buttonTo}>{buttonLabel}</Button>
+              <Button to={buttonTo} variant={buttonVariant}>
+                {buttonLabel}
+              </Button>
               {secondTo && (
                 <Button to={secondTo} variant="inverse">
                   {secondLabel}
