@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import CauseList from '../components/CauseList/CauseList.jsx'
 import CostComparison from '../components/CostComparison/CostComparison.jsx'
 import EmptyMessage from '../components/EmptyMessage/EmptyMessage.jsx'
@@ -7,17 +7,23 @@ import QuoteCheckSection from '../components/QuoteCheckSection/QuoteCheckSection
 import Ticker from '../components/Ticker/Ticker.jsx'
 import VerdictSection from '../components/VerdictSection/VerdictSection.jsx'
 import { getDiagnosis } from '../data/diagnosis.js'
+import { isComplete, keepDiagnosis } from '../data/history.js'
 import { getSavedAnswers } from '../data/savedAnswers.js'
-import { hasFaultInfo } from '../data/symptoms.js'
+import { getSharePath } from '../data/shareLink.js'
 import bannerImage from '../assets/images/result-page-1.jpg'
 import styles from './ResultPage.module.css'
 
-// Reads the answers that the wizard saved, as { appliance, fault }
-export default function ResultPage() {
+// Reads the answers that the wizard saved, as { id, appliance, fault }.
+// For a logged in user the diagnosis is added to the personal area.
+export default function ResultPage({ user }) {
   const answers = getSavedAnswers()
   const costs = useRef(null)
 
-  if (!answers?.appliance.type || !hasFaultInfo(answers.fault)) {
+  useEffect(() => {
+    if (user) keepDiagnosis(user.email)
+  }, [user])
+
+  if (!isComplete(answers)) {
     return (
       <EmptyMessage
         title="עוד אין תוצאה."
@@ -35,6 +41,7 @@ export default function ResultPage() {
       <VerdictSection
         appliance={answers.appliance}
         diagnosis={diagnosis}
+        sharePath={getSharePath(answers)}
         onShowCosts={() => costs.current.scrollIntoView({ behavior: 'smooth' })}
       />
       <Ticker />

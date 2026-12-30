@@ -3,7 +3,7 @@ import Button from '../Button/Button.jsx'
 import styles from './RequestSent.module.css'
 
 // Replaces the form after it was filled in correctly
-export default function RequestSent({ request, hasDiagnosis, onEdit }) {
+export default function RequestSent({ request, hasDiagnosis, isSaved, onEdit }) {
   const title = useRef(null)
   const rows = [
     { label: 'שם', value: request.name },
@@ -24,7 +24,8 @@ export default function RequestSent({ request, hasDiagnosis, onEdit }) {
         הפנייה מוכנה.
       </h1>
       <p className={styles.text}>
-        באתר המלא היא תישלח לטכנאי באזור שלכם. זו גרסת הדגמה, ולכן שום פרט לא נשלח ולא נשמר.
+        באתר המלא היא תישלח לטכנאי באזור שלכם. זו גרסת הדגמה, ולכן שום פרט לא נשלח
+        {isSaved ? '. הפנייה נשמרה באזור האישי שלכם, בדפדפן הזה בלבד.' : ' ולא נשמר.'}
       </p>
       <dl className={styles.list}>
         {rows.map((row) => (

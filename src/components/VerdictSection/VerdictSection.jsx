@@ -2,17 +2,10 @@ import ApplianceDetails from '../ApplianceDetails/ApplianceDetails.jsx'
 import Button from '../Button/Button.jsx'
 import ScorePanel from '../ScorePanel/ScorePanel.jsx'
 import SectionLabel from '../SectionLabel/SectionLabel.jsx'
+import { getExplanation, verdictTitles } from '../../data/diagnosis.js'
 import styles from './VerdictSection.module.css'
 
-const titles = { fix: 'לתקן לבד.', technician: 'להזמין טכנאי.', replace: 'להחליף.' }
-
-function getExplanation({ verdict, share }) {
-  if (verdict === 'fix') return `תיקון עצמי יעלה בערך ${share}% ממחיר מכשיר חדש.`
-  if (verdict === 'technician') return `תיקון אצל טכנאי יעלה בערך ${share}% ממחיר מכשיר חדש.`
-  return `התיקון יעלה בערך ${share}% ממחיר מכשיר חדש, וביחס לגיל המכשיר הוא כבר לא משתלם.`
-}
-
-export default function VerdictSection({ appliance, diagnosis, onShowCosts }) {
+export default function VerdictSection({ appliance, diagnosis, sharePath, onShowCosts }) {
   const { verdict, summary, warning, inWarranty } = diagnosis
 
   return (
@@ -34,7 +27,7 @@ export default function VerdictSection({ appliance, diagnosis, onShowCosts }) {
 
             <div className={styles.verdict}>
               <h1 className={styles.title}>
-                <span>{titles[verdict]}</span>
+                <span>{verdictTitles[verdict]}</span>
               </h1>
               <p className={styles.text}>
                 {summary} {getExplanation(diagnosis)}
@@ -63,7 +56,7 @@ export default function VerdictSection({ appliance, diagnosis, onShowCosts }) {
                   </Button>
                 </>
               )}
-              <Button to="/share/demo" variant="ghost">
+              <Button to={sharePath} variant="ghost">
                 שיתוף / PDF
               </Button>
             </div>

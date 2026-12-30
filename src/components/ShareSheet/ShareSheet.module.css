@@ -1,0 +1,93 @@
+/* The shared sections were made for a full page. Inside the sheet they get smaller
+   spacing and numbers, by changing the variables that they use. */
+.sheet {
+  --space-page-margin: 0;
+  --space-2xl: 0;
+  --space-xl: var(--space-gutter);
+  --text-readout-lg: var(--text-readout-md);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--sheet-gap);
+  max-width: var(--sheet-width);
+  margin-inline: auto;
+  padding: var(--sheet-padding);
+  background: var(--color-surface);
+  border: var(--border-hairline);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-bottom: var(--space-gutter);
+  border-bottom: var(--border-hairline);
+}
+
+/* The element is left to right, but starts on the right like the title under it */
+.logo {
+  font: var(--text-headline-sm);
+  text-align: right;
+}
+
+.title {
+  font: var(--text-headline-lg);
+}
+
+.date {
+  font: var(--text-headline-md);
+}
+
+.result {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: center;
+  gap: var(--space-gutter);
+}
+
+.verdict {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.verdictTitle {
+  font: var(--text-headline-lg);
+}
+
+.verdictTitle span {
+  display: inline-block;
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--border-accent);
+}
+
+.warning {
+  color: var(--color-error);
+  font-weight: var(--weight-medium);
+}
+
+.footer {
+  color: var(--color-on-surface-muted);
+  font: var(--text-body-sm);
+}
+
+@media screen and (max-width: 768px) {
+  .result {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .sheet {
+    --sheet-gap: var(--space-md);
+    --space-lg: var(--space-md);
+
+    max-width: none;
+    padding: 0;
+    border: 0;
+    zoom: var(--print-scale);
+    print-color-adjust: exact;
+  }
+}

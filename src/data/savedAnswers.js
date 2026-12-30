@@ -20,10 +20,11 @@ export function getSavedAnswers() {
   return answers
 }
 
+// Pass null to forget them
 export function saveAnswers(newAnswers) {
   answers = newAnswers
   // The browser drops the chosen photos on refresh, so they are not stored
-  const stored = { ...newAnswers, fault: { ...newAnswers.fault, photos: [] } }
+  const stored = newAnswers && { ...newAnswers, fault: { ...newAnswers.fault, photos: [] } }
   try {
     sessionStorage.setItem(storageKey, JSON.stringify(stored))
   } catch {

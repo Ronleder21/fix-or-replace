@@ -5,7 +5,7 @@ import { currentYear, getApplianceType, getCurrentValue } from './appliances.js'
 // dangerous ones (electricity and heat) come first. A group with `types` fits only
 // those appliances, so it comes before the general group. `diy` is null when a home repair
 // is not recommended.
-const faultGroups = [
+export const faultGroups = [
   {
     symptoms: ['burning', 'tripsPower', 'noPower'],
     module: 'Power',
@@ -313,4 +313,18 @@ export function checkQuote(quote, { diy, technician, currentValue, verdict }) {
     return { verdict: 'technician', reason: 'יקר מהמקובל. כדאי לבקש הצעה נוספת' }
   }
   return { verdict: 'technician', reason: 'הצעה הוגנת, חוסכת זמן והתעסקות' }
+}
+
+// The verdict in words, for the result page and the shared document
+export const verdictTitles = { fix: 'לתקן לבד.', technician: 'להזמין טכנאי.', replace: 'להחליף.' }
+
+export function getExplanation({ verdict, share }) {
+  if (verdict === 'fix') return `תיקון עצמי יעלה בערך ${share}% ממחיר מכשיר חדש.`
+  if (verdict === 'technician') return `תיקון אצל טכנאי יעלה בערך ${share}% ממחיר מכשיר חדש.`
+  return `התיקון יעלה בערך ${share}% ממחיר מכשיר חדש, וביחס לגיל המכשיר הוא כבר לא משתלם.`
+}
+
+// What a home repair saves compared to a technician. 0 when it is not the recommendation.
+export function getSaving({ verdict, diy, technician }) {
+  return verdict === 'fix' ? middle(technician) - middle(diy) : 0
 }

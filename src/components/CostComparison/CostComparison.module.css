@@ -99,3 +99,15 @@
     border-top: var(--border-hairline);
   }
 }
+
+/* On paper there is room for the three columns */
+@media print {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cost + .cost {
+    border-inline-start: var(--border-hairline);
+    border-top: 0;
+  }
+}

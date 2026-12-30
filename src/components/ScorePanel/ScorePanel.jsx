@@ -6,10 +6,11 @@ const duration = 900
 const arc = 'M 24 170 A 136 136 0 0 1 296 170'
 
 // Counts from 0 to the target, like a display booting
-function useCountUp(target) {
+function useCountUp(target, animated) {
   const [value, setValue] = useState(0)
 
   useEffect(() => {
+    if (!animated) return undefined
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const start = performance.now()
     let frame = requestAnimationFrame(function step(now) {
@@ -18,13 +19,14 @@ function useCountUp(target) {
       if (progress < 1) frame = requestAnimationFrame(step)
     })
     return () => cancelAnimationFrame(frame)
-  }, [target])
+  }, [target, animated])
 
-  return value
+  return animated ? value : target
 }
 
-export default function ScorePanel({ score, verdict, errorCode, module }) {
-  const shown = useCountUp(score)
+// `animated={false}` shows the score at once, for a document that is printed
+export default function ScorePanel({ score, verdict, errorCode, module, animated = true }) {
+  const shown = useCountUp(score, animated)
 
   return (
     <div className={styles.panel}>

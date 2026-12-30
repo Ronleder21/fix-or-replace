@@ -5,15 +5,20 @@ import RequestSent from '../components/RequestSent/RequestSent.jsx'
 import SectionLabel from '../components/SectionLabel/SectionLabel.jsx'
 import TechnicianForm from '../components/TechnicianForm/TechnicianForm.jsx'
 import { getDiagnosis } from '../data/diagnosis.js'
+import { isComplete, keepRequest } from '../data/history.js'
 import { getSavedAnswers } from '../data/savedAnswers.js'
-import { hasFaultInfo } from '../data/symptoms.js'
 import technicianImage from '../assets/images/technician-page-1.jpg'
 import styles from './TechnicianPage.module.css'
 
-export default function TechnicianPage() {
+export default function TechnicianPage({ user }) {
   const [sentRequest, setSentRequest] = useState(null)
   const saved = getSavedAnswers()
-  const hasDiagnosis = Boolean(saved?.appliance.type) && hasFaultInfo(saved.fault)
+  const hasDiagnosis = isComplete(saved)
+
+  function handleSend(request) {
+    if (user) keepRequest(user.email, request, hasDiagnosis ? saved.appliance : null)
+    setSentRequest(request)
+  }
 
   return (
     <div className="container">
@@ -23,11 +28,16 @@ export default function TechnicianPage() {
             הזמנת טכנאי
           </SectionLabel>
           {sentRequest ? (
-            <RequestSent request={sentRequest} hasDiagnosis={hasDiagnosis} onEdit={() => setSentRequest(null)} />
+            <RequestSent
+              request={sentRequest}
+              hasDiagnosis={hasDiagnosis}
+              isSaved={Boolean(user)}
+              onEdit={() => setSentRequest(null)}
+            />
           ) : (
             <>
               <h1 className={styles.title}>נחבר אתכם לטכנאי אמין.</h1>
-              <TechnicianForm hasDiagnosis={hasDiagnosis} onSend={setSentRequest} />
+              <TechnicianForm hasDiagnosis={hasDiagnosis} onSend={handleSend} />
             </>
           )}
         </section>
