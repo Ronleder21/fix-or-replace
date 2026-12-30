@@ -1,7 +1,7 @@
 import Button from '../Button/Button.jsx'
 import styles from './PhotoBanner.module.css'
 
-// Black text block next to a photo
+// Black text block next to a photo, with one or two buttons
 export default function PhotoBanner({
   id,
   label,
@@ -9,7 +9,8 @@ export default function PhotoBanner({
   text,
   buttonLabel,
   buttonTo,
-  buttonVariant = 'primary',
+  secondLabel,
+  secondTo,
   image,
   imageAlt,
 }) {
@@ -26,8 +27,13 @@ export default function PhotoBanner({
               <h2 className={styles.title}>{title}</h2>
               {text && <p className={styles.lead}>{text}</p>}
             </div>
-            <div>
-              <Button to={buttonTo} variant={buttonVariant}>{buttonLabel}</Button>
+            <div className={styles.actions}>
+              <Button to={buttonTo}>{buttonLabel}</Button>
+              {secondTo && (
+                <Button to={secondTo} variant="inverse">
+                  {secondLabel}
+                </Button>
+              )}
             </div>
           </div>
           <img className={styles.image} src={image} alt={imageAlt} />

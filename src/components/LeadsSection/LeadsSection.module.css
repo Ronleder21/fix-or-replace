@@ -1,0 +1,30 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-gutter);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: var(--space-md);
+  padding-block: var(--space-md);
+  border-block: var(--border-hairline);
+}
+
+.chips,
+.actions,
+.assign {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+@media (max-width: 768px) {
+  .stats,
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

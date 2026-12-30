@@ -6,7 +6,7 @@ const breakerOff = 'כבו את המזגן והורידו את המפסק שלו
 // 'Fan:airConditioner', is used for that appliance only.
 // `drawing` is a name from StepDrawing/scenes.jsx. A step without it gets one from stepDrawings.js.
 // Example content: part prices are not real, and the steps are general and not per model.
-const guides = {
+export const guides = {
   'Drain pump': {
     title: 'ניקוי משאבת ניקוז',
     difficulty: 'קל',

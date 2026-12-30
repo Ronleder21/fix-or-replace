@@ -16,6 +16,7 @@ export default function Footer() {
                 {link.label}
               </Link>
             ))}
+            <Link to="/admin">ניהול</Link>
           </nav>
         </div>
         <span className={styles.copyright} dir="ltr">

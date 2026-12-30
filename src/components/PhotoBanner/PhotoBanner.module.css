@@ -43,6 +43,12 @@
   font: var(--text-body-lg);
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
 .image {
   width: 100%;
   height: var(--banner-image-height);

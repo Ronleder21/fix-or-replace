@@ -20,6 +20,8 @@ export default function LandingPage() {
         title="לפני שמזמינים טכנאי — בודקים כאן."
         buttonLabel="התחל אבחון ←"
         buttonTo="/diagnosis/appliance"
+        secondLabel="פנייה ישירה לטכנאי ←"
+        secondTo="/technician"
         image={bannerImage}
         imageAlt="טכנאי עובד עם מברג על מכשיר חשמל פתוח במטבח, בשחור-לבן עם חגורת כלים וכפפות עבודה צהובות"
       />

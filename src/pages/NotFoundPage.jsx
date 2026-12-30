@@ -1,9 +1,12 @@
-import PagePlaceholder from '../components/PagePlaceholder/PagePlaceholder.jsx'
-
-const links = [
-  { label: 'לדף הבית', to: '/' },
-]
+import EmptyMessage from '../components/EmptyMessage/EmptyMessage.jsx'
 
 export default function NotFoundPage() {
-  return <PagePlaceholder number="404" title="העמוד לא נמצא" links={links} />
+  return (
+    <EmptyMessage
+      title="העמוד לא נמצא."
+      text="ייתכן שהכתובת השתנתה או נכתבה לא נכון."
+      buttonLabel="חזרה לדף הבית ←"
+      buttonTo="/"
+    />
+  )
 }
