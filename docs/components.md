@@ -1,7 +1,7 @@
 # פירוק לרכיבים
 
 סוגים: **Shared** מופיע בכמה עמודים, **Reusable** חוזר באותו עמוד, **Section** מקטע עצמאי.
-הרכיבים של דף הבית, של שלושת שלבי האשף, של עמוד התוצאה, של המדריך ושל עמוד הטכנאי כבר נבנו.
+הרכיבים של דף הבית, של שלושת שלבי האשף, של עמוד התוצאה, של המדריך, של עמוד הטכנאי, של ההתחברות וההרשמה, של האזור האישי ושל השיתוף כבר נבנו.
 
 ## דף הבית (LandingPage)
 
@@ -38,7 +38,8 @@
 | AgeSection | Section | אשף שלב 2 | שנת קנייה וגיל המכשיר |
 | PriceSection | Section | אשף שלב 2 | מחיר קנייה וערך נוכחי |
 | WarrantySection | Section | אשף שלב 2 | האם יש אחריות |
-| Chip | Shared | אשף שלבים 2 ו-3 | כפתור בחירה עם אייקון |
+| SavedAppliancePicker | Section | אשף שלב 1 | בחירה מתוך המכשירים השמורים |
+| Chip | Shared | אשף שלבים 2 ו-3, טכנאי, ניהול | כפתור בחירה עם אייקון |
 | SymptomsSection | Section | אשף שלב 3 | סימפטומים לפי סוג המכשיר וקוד שגיאה |
 | DescriptionSection | Section | אשף שלב 3 | תיאור חופשי עד 500 תווים |
 | PhotosSection | Section | אשף שלב 3 | עד 3 תמונות |
@@ -52,7 +53,7 @@
 | CostComparison | Shared | תוצאה, שיתוף | השוואת שלוש העלויות |
 | CauseList | Shared | תוצאה, שיתוף | הגורמים הסבירים באחוזים |
 | QuoteCheckSection | Section | תוצאה | סליידר לבדיקת הצעת מחיר |
-| EmptyMessage | Shared | תוצאה, אזור אישי | הודעה וכפתור כשעוד אין נתונים |
+| EmptyMessage | Shared | תוצאה, אזור אישי, העמוד לא נמצא | הודעה וכפתור כשעוד אין נתונים |
 
 ## האזור האישי (DashboardPage)
 
@@ -61,7 +62,9 @@
 | ReadoutStat | Shared | אשף שלב 2, אזור אישי, ניהול | מספר צהוב על רקע שחור |
 | DiagnosisCard | Reusable | אזור אישי | כרטיס אבחון עם פתיחה ושיתוף |
 | VerdictBadge | Reusable | תוצאה, אזור אישי | תגית לתקן, טכנאי או להחליף |
-| RequestsTable | Shared | אזור אישי, ניהול | טבלת פניות עם סטטוס |
+| DataTable | Shared | אזור אישי, ניהול | טבלה שהופכת לרשימה בנייד |
+| StatusBadge | Reusable | אזור אישי, ניהול | תגית חדש, נשלח או טופל |
+| RequestsTable | Shared | אזור אישי, ניהול | טבלת הפניות לטכנאי |
 
 ## עמודים נוספים
 
@@ -69,6 +72,10 @@
 |---|---|---|---|
 | AuthLayout | Shared | התחברות, הרשמה | טופס בצד אחד ותמונה בצד השני |
 | SocialButtons | Shared | התחברות, הרשמה | המשך עם Google או Apple |
+| AuthLinks | Shared | התחברות, הרשמה | מעבר לטופס השני והמשך כאורח |
+| LoginForm | Section | התחברות | טופס הכניסה והודעת הפרטים השגויים |
+| RegisterForm | Section | הרשמה | טופס פתיחת החשבון |
+| PasswordStrength | Section | הרשמה | סרגל חוזק הסיסמה |
 | GuideStep | Reusable | מדריך | מספר, הוראה ואיור |
 | StepDrawing | Reusable | מדריך | איור קו של שלב, מתוך מאגר האיורים |
 | PartCard | Section | מדריך | החלק והמחיר |
@@ -80,7 +87,17 @@
 | FairPricePanel | Section | טכנאי | טווח מחיר הוגן לתיקון |
 | FaultSummary | Section | טכנאי | פרטי התקלה מהאבחון, או הזמנה לעשות אבחון |
 | RequestSent | Section | טכנאי | סיכום הפנייה אחרי השליחה |
-| Checkbox | Shared | טכנאי, הרשמה | תיבת סימון עם הודעת שגיאה |
+| Checkbox | Shared | טכנאי, התחברות, הרשמה | תיבת סימון עם הודעת שגיאה |
+| ShareSheet | Section | שיתוף | מסמך סיכום האבחון |
 | ShareToolbar | Section | שיתוף | העתקת קישור, וואטסאפ ו-PDF |
+| PersonalDetails | Section | פרופיל | עריכת שם, טלפון ועיר |
+| ProfileSection | Reusable | פרופיל | כותרת בצד אחד ותוכן בצד השני |
+| MyAppliances | Section | פרופיל | רשימת המכשירים השמורים |
+| ApplianceForm | Section | פרופיל | הוספה ועריכה של מכשיר |
+| DeleteAccount | Section | פרופיל | מחיקת החשבון אחרי אישור |
 | ToggleRow | Reusable | פרופיל | שורת התראה עם מתג |
-| AdminSidebar | Section | ניהול | תפריט צד של הניהול |
+| AdminLogin | Section | ניהול | בחירת סיסמת מנהל בפעם הראשונה, וכניסה עם הסיסמה |
+| AdminSidebar | Section | ניהול | תפריט צד של הניהול ויציאה |
+| UsersSection | Section | ניהול | טבלת המשתמשים הרשומים וחיפוש |
+| LeadsSection | Section | ניהול | מדדים, סינון וטיפול בפניות |
+| LeadForm | Section | ניהול | הוספת פנייה ידנית |

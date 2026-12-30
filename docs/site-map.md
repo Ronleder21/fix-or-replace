@@ -16,16 +16,17 @@
 | `/share/:token` | SharePage | סיכום אבחון לשיתוף | ציבורי, למי שיש קישור |
 | `/dashboard` | DashboardPage | האבחונים והפניות שלי | מחובר |
 | `/profile` | ProfilePage | פרטים, מכשירים והתראות | מחובר |
-| `/admin` | AdminPage | ניהול תוכן ולידים (בונוס) | מנהל |
+| `/admin/:sectionId` | AdminPage | ניהול פניות וצפייה בתוכן האתר (בונוס). `/admin` עובר ל-`/admin/requests` | מנהל, עם סיסמה |
 | כל כתובת אחרת | NotFoundPage | העמוד לא נמצא | ציבורי |
 
-בשלב הזה אין התחברות אמיתית, ולכן רמות הגישה מתועדות כאן ועדיין לא נאכפות.
+ההתחברות מקומית, והחשבון נשמר בדפדפן. מי שלא מחובר עובר מהאזור האישי ומהפרופיל לעמוד ההתחברות. לעמוד הניהול יש סיסמת מנהל נפרדת, שנבחרת בכניסה הראשונה בכל דפדפן.
 
 ## קשרים בין העמודים
 
 ```mermaid
 flowchart TD
   landing[דף הבית] -->|התחל אבחון חינם| appliance[המכשיר שלך]
+  landing -->|פנייה ישירה לטכנאי| technician
   landing -->|התחברות| login[התחברות]
   login -->|פרטים נכונים| dashboard[האזור האישי]
   login -->|סיסמה שגויה| loginError[התחברות + הודעת שגיאה]
@@ -40,7 +41,9 @@ flowchart TD
   result -->|שיתוף| share[סיכום לשיתוף]
   guide -->|לא הצלחתם? מצאו טכנאי| technician
   guide -->|סיימתי, התקלה נפתרה| dashboard
-  dashboard -->|פתיחת אבחון| result
-  dashboard -->|שיתוף| share
+  dashboard -->|פתיחת אבחון| appliance
+  dashboard -->|פתיחה של אבחון קיים| result
+  dashboard -->|מסמך לשיתוף| share
   dashboard -->|הגדרות| profile[פרופיל והגדרות]
+  appliance -->|הוספת מכשיר| profile
 ```

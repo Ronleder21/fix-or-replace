@@ -15,12 +15,13 @@
 - [x] ResultPage
 - [x] GuidePage
 - [x] TechnicianPage
-- [ ] LoginPage ו-RegisterPage, כולל הודעת שגיאה
-- [ ] DashboardPage, כולל מצב ריק
-- [ ] SharePage
-- [ ] ProfilePage
-- [ ] AdminPage (בונוס)
-- [ ] מחיקת PagePlaceholder
+- [x] LoginPage ו-RegisterPage, כולל הודעת שגיאה
+- [x] DashboardPage, כולל מצב ריק
+- [x] SharePage
+- [x] ProfilePage, כולל המכשירים שלי, התראות ומחיקת חשבון
+- [x] בחירת מכשיר שמור בשלב 1 של האשף
+- [x] AdminPage (בונוס)
+- [x] NotFoundPage ומחיקת PagePlaceholder
 - [ ] בדיקה אחרונה של כל העמודים ב-1440px וב-375px
 - [ ] העלאה ל-GitHub
 - [ ] מילוי טבלאות חלק 1 וחלק 2 בקובץ המטלה והגשה
