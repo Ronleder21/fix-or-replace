@@ -4,7 +4,7 @@ import Button from '../Button/Button.jsx'
 import { navLinks } from '../navLinks.js'
 import styles from './Navbar.module.css'
 
-// `user` is static dummy data; without it the login button is shown
+// `user` is the logged in user; without it the login button is shown
 export default function Navbar({ user }) {
   // Only matters on narrow screens, where links and buttons sit in a menu
   const [open, setOpen] = useState(false)
@@ -44,7 +44,7 @@ export default function Navbar({ user }) {
                 <span className={styles.avatar} aria-hidden="true">
                   {user.name[0]}
                 </span>
-                {user.name}
+                <span className={styles.userName}>{user.name.split(' ')[0]}</span>
               </Button>
             ) : (
               <Button to="/login" variant="ghost">

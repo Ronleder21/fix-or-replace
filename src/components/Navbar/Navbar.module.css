@@ -65,6 +65,13 @@
   gap: var(--space-md);
 }
 
+.userName {
+  max-width: var(--user-name-width);
+  overflow: hidden;
+  line-height: normal;
+  text-overflow: ellipsis;
+}
+
 .avatar {
   display: inline-flex;
   align-items: center;
@@ -106,5 +113,11 @@
   .links,
   .actions {
     flex-direction: column;
+  }
+}
+
+@media print {
+  .header {
+    display: none;
   }
 }

@@ -1,10 +1,14 @@
-import PagePlaceholder from '../components/PagePlaceholder/PagePlaceholder.jsx'
+import AuthLayout from '../components/AuthLayout/AuthLayout.jsx'
+import AuthLinks from '../components/AuthLinks/AuthLinks.jsx'
+import RegisterForm from '../components/RegisterForm/RegisterForm.jsx'
+import SocialButtons from '../components/SocialButtons/SocialButtons.jsx'
 
-const links = [
-  { label: 'יצירת חשבון', to: '/dashboard' },
-  { label: 'התחברות', to: '/login' },
-]
-
-export default function RegisterPage() {
-  return <PagePlaceholder number="02b" title="הרשמה" links={links} />
+export default function RegisterPage({ onRegister }) {
+  return (
+    <AuthLayout>
+      <RegisterForm onRegister={onRegister} />
+      <SocialButtons action="הרשמה עם" />
+      <AuthLinks question="כבר יש לכם חשבון?" label="התחברות" to="/login" />
+    </AuthLayout>
+  )
 }

@@ -81,6 +81,40 @@
   pointer-events: none;
 }
 
+.passwordWrapper {
+  position: relative;
+}
+
+/* Room on the left for the show button, also when the text itself runs left to right */
+.password {
+  padding-left: calc(var(--icon-button-size) + var(--space-md));
+}
+
+/* Edge adds a show button of its own */
+.password::-ms-reveal {
+  display: none;
+}
+
+.reveal {
+  position: absolute;
+  inset-block: 0;
+  left: var(--space-xs);
+  display: grid;
+  place-items: center;
+  width: var(--icon-button-size);
+  height: var(--icon-button-size);
+  margin-block: auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-on-surface-muted);
+}
+
+.reveal:hover {
+  color: var(--color-on-surface);
+}
+
 .error {
   color: var(--color-error);
   font: var(--text-body-sm);

@@ -58,6 +58,24 @@
   background: var(--color-surface-alt);
 }
 
+/* Red outline, for deleting */
+.danger {
+  background: transparent;
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.danger:hover {
+  background: var(--color-error);
+  color: var(--color-on-primary);
+}
+
+.small {
+  height: var(--icon-button-size);
+  padding-inline: var(--space-gutter);
+  font: var(--text-body-sm);
+}
+
 /* Looks like a link inside text */
 .text {
   height: auto;

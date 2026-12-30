@@ -1,0 +1,22 @@
+.links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  color: var(--color-on-surface-muted);
+  font: var(--text-body-sm);
+}
+
+.link {
+  color: var(--color-on-surface);
+  text-decoration: underline;
+  text-underline-offset: var(--space-xs);
+}
+
+.guest {
+  transition: color var(--transition-state);
+}
+
+.guest:hover {
+  color: var(--color-on-surface);
+}

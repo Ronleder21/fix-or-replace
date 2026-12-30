@@ -15,7 +15,7 @@ export const visitTimes = ['בוקר', 'צהריים', 'ערב']
 export const emptyRequest = { name: '', phone: '', city: '', time: '', notes: '', consent: false }
 
 // Israeli mobile or landline number, with or without dashes and spaces
-function isPhone(value) {
+export function isPhone(value) {
   return /^0(5\d{8}|7\d{8}|[23489]\d{7})$/.test(value.replace(/[\s-]/g, ''))
 }
 
